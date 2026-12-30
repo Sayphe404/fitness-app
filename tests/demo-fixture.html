@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fitness Release Test</title><style>body{margin:0;background:#10111b;color:#f4f3fc;font:16px system-ui;padding:24px;max-width:520px;margin:auto}h1{font-size:26px;margin:12px 0}p{line-height:1.55;color:#b9b9cf}button,a{display:block;width:100%;box-sizing:border-box;padding:14px;border:0;border-radius:12px;font:inherit;color:#10111b;background:#66e8f5;text-align:center;text-decoration:none;font-weight:650;margin:12px 0}a.secondary,button.secondary{color:#f4f3fc;background:#27283c}small{color:#b9b9cf}</style><h1>Fitness Release Test</h1><p>This private test system is separate from your original app. Load a fictional profile to test Strength, Cardio, Focus, body trends, nutrition and history immediately.</p><button id="demo">Load demo &amp; open app</button><a class="secondary" href="./Fitness.html">Open current test data</a><button class="secondary" id="download">Download demo backup</button><small>Demo data is fictional. Loading it replaces only this test system's device-local data. Nothing is sent to another user or server.</small><script>
+const day=(offset=0)=>{const d=new Date();d.setDate(d.getDate()+offset);return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const log=values=>Object.fromEntries(values.map((v,i)=>[day(-2*(values.length-i)),v]));
+function demo(){
+ const f={},body={};
+ for(let i=14;i>0;i--)f[day(-i)]=i%5!==0;
+ for(let i=13;i>=1;i--)body[day(-i)]={w:82+i*.08,fat:18.5+i*.03,food:i%4===0?2:1,amount:i%5===0?3:2};
+ return {name:'Demo Player',start:day(-14),days:30,f,body,lang:'en',status:3,moodVersion:2,focusTask:'Read for 20 minutes',ex:[
+ {name:'Bench Press',c:0,unit:'kg',a:[40,60,80,100],repScheme:'3 × 10',off:false,log:log([47.5,50,52.5,55,60,65])},
+ {name:'Squat',c:0,unit:'kg',a:[50,75,100,125],repScheme:'12 / 10 / 8 / 6',off:false,log:log([90,92.5,90,95,85,80])},
+ {name:'Deadlift',c:0,unit:'kg',a:[60,90,120,150],off:false,log:log([70,75,80,85,90,100])},
+ {name:'5 km Run',c:1,unit:'min',a:[40,32,26,22],off:false,log:log([35,34.5,33.25,32,30.5,29.25])},
+ {name:'Cycling',c:1,unit:'km',a:[10,20,30,40],off:false,log:log([12,14,16,19,21,24])}
+ ]};
+}
+document.getElementById('demo').onclick=()=>{if(localStorage.getItem('fitness-local-v1')&&!confirm('Replace the current TEST data with fictional demo data?'))return;try{localStorage.setItem('fitness-local-v1',JSON.stringify(demo()));location.href='./Fitness.html'}catch{alert('Could not save demo data.')}};
+document.getElementById('download').onclick=()=>{const a=document.createElement('a');a.download='Fitness-demo-backup.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(demo(),null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script></html>

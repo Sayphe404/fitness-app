@@ -1,0 +1,1169 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Fitness</title><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#10111b"><link rel="manifest" href="fitness.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<!-- Required Notice: Copyright (c) 2026 Sayphe404. See NOTICE and LICENSE. -->
+<link rel="license" href="./LICENSE">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06070c;color:#f6f7ff;font:18px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:dark}main{max-width:455px;margin:auto;background:linear-gradient(155deg,#151625,#0d0e17 70%);padding:18px 16px 55px;min-height:100vh}button,input,select{font:inherit;color:inherit;border:0;border-radius:10px;padding:13px;width:100%;margin:5px 0;background:#232532}button{cursor:pointer;text-align:left}input:focus,select:focus{outline:2px solid #d6eeff}button{outline:none;-webkit-tap-highlight-color:transparent}@media(hover:hover) and (pointer:fine){button:focus-visible{outline:2px solid #d6eeff}}button,p{overflow-wrap:anywhere}h2{font-size:21px;font-weight:550;margin:17px 3px 6px}.card,section{display:block;background:#06070d;padding:16px;margin:10px 0;border-radius:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.profile{background:linear-gradient(110deg,#05060b,#171629);margin:-18px -16px 0;width:calc(100% + 32px);border-radius:0;padding:24px 19px;font-size:25px}.avatar{flex:none;width:56px;height:56px;border-radius:50%;background:#c2ccff;color:#151631;display:grid;place-items:center;object-fit:cover;font-weight:bold}.hint{display:block;background:color-mix(in srgb,var(--c) 11%,#090a12);padding:11px 12px;border-radius:7px;margin-top:12px;font-size:16px}.ring{width:77px;flex:none;color:var(--c)}circle.progress{transition:none}small,label{display:block;font-size:15px;color:#b8bacb;margin-top:6px}.title{font-size:21px;color:var(--c)}.primary{background:var(--c);color:#090911;text-align:center;font-weight:700}.back{background:none;color:var(--c);padding:6px 0}.line{font-size:15px;padding:11px;background:#14151e}#msg{position:fixed;bottom:max(24px,calc(env(safe-area-inset-bottom) + 10px));left:50%;transform:translateX(-50%);border-radius:12px;background:#171925;color:#f6f7ff;padding:12px 16px;font-weight:600;text-align:center;pointer-events:none;z-index:20;max-width:calc(100% - 32px)}#msg:empty{display:none}input[type=checkbox]{width:auto;accent-color:var(--c,#b3ccff)}svg{display:block}details{margin:16px 0}summary{cursor:pointer}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.profile button{background:none;width:auto;padding:0;margin:0}.profile .who{min-width:0;flex:1}.profile select{display:block;color:#55eaaa;font-size:17px;background:#101421;padding:6px 8px;margin:4px 0 0;width:auto;max-width:100%}.profile .photo{position:relative}.danger{color:#ffa6b5;text-align:center;background:#291820;font-size:16px}label:has([type=checkbox]){padding:9px 0;font-size:17px}input[type=checkbox]{width:19px;height:19px;vertical-align:middle}.stats>span{flex:1}.stats b{font-size:21px}.muted{color:#b8bacb;font-size:15px}.card{width:100%;overflow-wrap:anywhere}.plot{overflow-x:auto;scrollbar-width:thin;padding:0 0 6px}.plot svg{min-width:100%;font-size:14px;font-weight:650}.plot a{cursor:pointer}.plot a:focus text,.plot a:hover text{fill:white;text-decoration:underline}.quote{border-left:3px solid var(--c);padding-left:12px;font-style:italic;color:#d4d0ee;margin:15px 0}.danger.end{margin-top:30px}.score{color:#71e6be}summary{padding:10px 0}.daily .openFocus{background:none;margin:0;padding:0}.daily .quote{font-size:16px;font-style:normal;margin-bottom:2px}.daily .prompt{margin-top:14px}.daily .primary{margin-bottom:0}.daily .no{background:#242335;text-align:center;margin-bottom:0}.daily.due{outline:2px solid var(--c)}.stats small{font-size:14px}
+.compactLine{display:flex;align-items:baseline;justify-content:space-between;gap:3px 8px;flex-wrap:wrap;font-size:15px}
+.compactLine small{font-size:13px;margin:0 0 0 auto;white-space:nowrap}
+.compactLine b{font-size:16px}
+.nutritionGrid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px;margin-top:8px}
+.nutritionGrid>span+span{border-left:1px solid #ffffff24;padding-left:10px}
+.nutritionGrid small{font-size:13px;margin:0 0 2px;white-space:nowrap;overflow-wrap:normal}.nutritionGrid>span{display:grid;grid-template-rows:1fr auto}
+.nutritionGrid strong{font-size:16px;font-weight:600}
+main.home .card,main.home .daily{padding:13px 14px}
+main.home .hint{padding:9px 10px;margin-top:9px}
+main.home .ring{width:69px}
+main.home .profile{padding:18px 19px}
+@media(max-width:370px){.compactLine{font-size:14px}.compactLine small,.nutritionGrid small{font-size:12px}.compactLine b{font-size:15px}.nutritionGrid{gap:7px}.nutritionGrid>span+span{padding-left:7px}}
+
+/* Mobile controls: no system-localized file, date, time or select labels. */
+main{width:100%;overflow-x:clip;min-height:100dvh}
+input,button,select{min-width:0;max-width:100%;font-size:inherit}
+label{min-width:0}
+input::placeholder{color:#9698ab;opacity:1}
+input:not([type=checkbox]):not([type=hidden]):not([type=file]),.control,.primary{display:block;width:100%;min-height:48px;box-sizing:border-box;font-size:17px}
+input:not([type=checkbox]):not([type=hidden]):not([type=file]){appearance:none;-webkit-appearance:none;text-align:left;color:#f6f7ff}
+label>input, label>.control{margin-top:7px;margin-bottom:12px}
+.control{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;text-align:left;background:#232532;color:#f6f7ff;border:1px solid #ffffff0b}
+.control svg{flex:none;color:var(--c,#b3ccff)}
+.control span{min-width:0;overflow-wrap:anywhere}
+.control .secondaryText{color:#b8bacb}
+.profile .control{min-height:36px;width:fit-content;max-width:100%;padding:6px 9px;margin:4px 0 0;background:#101421;color:#55eaaa;border:0;font-size:17px}
+.profile .control svg{color:#55eaaa}
+/* Keep the accessible selector name without a redundant visual heading. */
+.profile #moodLabel{position:absolute;width:1px;height:1px;padding:0;margin:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fileAction{color:var(--c,#b3ccff)}
+.backupHint{margin:6px 0 12px;color:#b8bacb;line-height:1.4}
+/* Optional supporter card, never sticky and dismissible without paying. */
+ .buckCard{--c:#d8b7ff;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 86% 20%,#8d4cda 0%,transparent 62%),linear-gradient(125deg,#2c154f,#4a227b 55%,#28183d);border:1px solid #bc97ff68;margin-top:18px;padding:12px 14px;box-shadow:inset 0 1px #ffffff18}
+.buckCard>.buckArt{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.buckArt .note{position:absolute;width:118px;height:53px;border:2px solid #e8c88175;border-radius:6px;display:grid;place-items:center;color:#e8c88182;background:#bf94471c;box-shadow:inset 0 0 0 5px #58397630;transform:rotate(-22deg)}
+.buckArt .note::after{content:"";position:absolute;inset:6px;border:1px solid #e8c88168;border-radius:3px}
+.buckArt .note b{font-size:23px;border:1px solid #e8c88168;border-radius:50%;width:30px;height:30px;display:grid;place-items:center}
+.buckArt .note:nth-child(1){right:-25px;top:7px;transform:rotate(25deg)}
+.buckArt .note:nth-child(2){right:3px;top:55px;transform:rotate(-19deg)}
+.buckArt .note:nth-child(3){right:-48px;top:86px;transform:rotate(12deg)}
+.buckCard .buckDismiss{position:absolute;top:7px;right:7px;background:#20103666;color:#f8edff;width:44px;min-height:44px;margin:0;padding:0;text-align:center;font-size:23px;border-radius:50%}
+.buckCard p{font-size:20px;font-weight:750;margin:5px 0 6px;line-height:1.22;letter-spacing:-.3px;max-width:85%;color:#fff;text-shadow:0 2px 6px #240e45}
+.buckCard .buckJoke{font-size:14px;font-weight:500;letter-spacing:0;color:#e9ddf9;margin:0 0 13px;text-shadow:0 1px 5px #240e45}
+.buckCard .buckAction{display:block;width:100%;margin:0;text-align:center;font-weight:750;background:linear-gradient(110deg,#f7e9ae,#dfb964);color:#281832;min-height:46px;font-size:17px;border:1px solid #fff3bb;box-shadow:0 3px 10px #24103c66;padding:12px;border-radius:10px;text-decoration:none;line-height:1.35}
+.buckRange{margin-top:7px}
+#buckSlider{appearance:none;-webkit-appearance:none;display:block;width:100%;height:34px;min-height:34px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+#buckSlider::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#d9bcff,#f4d182)}
+#buckSlider::-moz-range-track{height:5px;border-radius:5px;background:linear-gradient(90deg,#d9bcff,#f4d182)}
+#buckSlider::-webkit-slider-thumb{-webkit-appearance:none;width:21px;height:21px;border-radius:50%;background:#f9e5a0;border:2px solid #4a2677;margin-top:-8px;box-shadow:0 1px 4px #18032c}
+#buckSlider::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#f9e5a0;border:2px solid #4a2677;box-shadow:0 1px 4px #18032c}
+.buckRangeLabels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:12px;color:#eddefb;line-height:1}.buckRangeLabels span:first-child{text-align:left}.buckRangeLabels span:last-child{text-align:right}
+.buckCard .buckAction[aria-disabled=true]{opacity:.55;cursor:default}
+.buckDirect{margin:8px 0 0;text-align:center;color:#eddefb;font-size:12px;line-height:1.4}
+.buckDirect a{color:inherit;text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:3px 0}
+.focusAnswers button{min-height:48px;text-align:center;margin:5px 0;border:2px solid transparent;position:relative}
+.focusAnswers button[aria-pressed=true]{border-color:#e4ddff}
+.focusAnswers button[aria-pressed=true]::after{content:"✓";position:absolute;right:10px;font-weight:700}
+.exerciseCard.isPaused{--c:#a6a6b8;background:#101018;border:1px solid #ffffff0b}
+section .primary{margin-top:6px}
+dialog.mobileSheet{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,455px);max-width:100%;max-height:85dvh;border:0;border-radius:22px 22px 0 0;padding:12px 18px max(20px,env(safe-area-inset-bottom));background:#171925;color:#f6f7ff;overflow:auto;box-shadow:0 -8px 40px #0008;font:inherit;--c:#66e8f5}
+dialog.mobileSheet::backdrop{background:#0009}
+.sheetHandle{width:36px;height:4px;background:#777b8c;border-radius:3px;margin:0 auto 10px}
+.sheetHead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px}
+.sheetHead h2{margin:0;font-size:20px;line-height:1.2}
+.sheetHead button,.calendarNav button,.sheetToday{width:auto;min-width:44px;min-height:44px;background:transparent;color:var(--c);padding:8px;text-align:center;margin:0;font-size:16px}
+.sheetList{background:#232532;border-radius:14px;overflow:hidden}
+.sheetList button{width:100%;background:transparent;min-height:48px;margin:0;padding:12px 14px;border-radius:0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:17px}
+.sheetList button+button{border-top:1px solid #ffffff10}
+.sheetList button[aria-pressed=true]{color:var(--c);font-weight:600}
+.calendarNav{display:flex;align-items:center;justify-content:space-between;gap:2px;margin:6px 0}
+.calendarNav strong{font-size:16px;text-align:center;flex:1}
+.calendarNav button{flex:none;min-width:34px;padding:6px;font-size:23px}
+.calendarNav button:disabled,.calendarGrid button:disabled{opacity:.28;pointer-events:none}
+.calendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.calendarGrid .weekday{text-align:center;color:#b8bacb;font-size:12px;padding:8px 0}
+.calendarGrid button{min-width:0;min-height:38px;aspect-ratio:1.12;width:100%;margin:0;padding:3px;text-align:center;background:transparent;font-size:16px;border-radius:11px}
+.calendarGrid button[aria-pressed=true]{background:var(--c);color:#090911;font-weight:700}
+.calendarGrid button.today:not([aria-pressed=true]){color:var(--c);font-weight:700}
+.sheetToday{display:block;width:100%;text-align:center;margin-top:8px}
+.timeFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(min-width:700px){dialog.mobileSheet{inset:0;margin:auto;border-radius:22px;max-height:88vh}}
+@media(max-width:350px){dialog.mobileSheet{padding-inline:12px}.calendarGrid{gap:1px}.calendarNav button{min-width:30px}}
+@media(max-width:350px){.nutritionGrid{gap:5px}.nutritionGrid>span+span{padding-left:6px}.nutritionGrid small{font-size:11.5px}}
+/* Suppress sticky touch focus outlines without removing keyboard focus on desktop. */
+@media (hover:none), (pointer:coarse){button:focus,button:focus-visible,button:hover{outline:none;box-shadow:none}}
+
+/* Compact training rows and history filters. */
+.exerciseCard{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.exerciseCard .exerciseOpen{flex:1;min-width:0;background:none;margin:0;padding:0;text-align:left}
+.exerciseCard .exerciseOpen b{font-size:18px;line-height:1.25}
+.exerciseCard .exerciseOpen small{font-size:14px;line-height:1.35;margin-top:5px}
+.exerciseCard .quickLog{flex:none;width:44px;height:44px;min-width:44px;margin:0;border-radius:12px;padding:0;background:color-mix(in srgb,var(--c) 15%,#10111b);color:var(--c);display:grid;place-items:center}
+.exerciseCard .quickLog svg{width:24px;height:24px}
+.exerciseMeta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;margin-top:6px;color:#b8bacb;font-size:13px}
+.exerciseMeta .exerciseLevel{color:var(--c);font-weight:600}
+.exerciseMeta .meter{height:4px;width:42px;border-radius:4px;background:color-mix(in srgb,var(--c) 17%,#10111b);overflow:hidden}
+.exerciseMeta .meter span{display:block;height:100%;background:var(--c);border-radius:4px}
+.exerciseMeta .paused{color:#e9b675;font-weight:600}
+.exerciseMeta .pauseIcon{display:inline-block;width:7px;height:8px;border-left:2px solid currentColor;border-right:2px solid currentColor;vertical-align:1px;margin-right:4px}
+.exerciseDetailMeta{margin:8px 3px 2px}
+.reference{background:color-mix(in srgb,var(--c) 10%,#10111b);border-radius:8px;padding:9px 11px;margin:0 0 12px;color:#c7c9dc;font-size:14px}
+.reference b{color:#f6f7ff}
+.segmented{display:flex;gap:4px;padding:4px;background:#1a1b28;border-radius:11px;margin:10px 0}
+.segmented button{flex:1;min-height:36px;width:auto;text-align:center;padding:7px 5px;margin:0;border-radius:8px;background:transparent;color:#b8bacb;font-size:14px;white-space:nowrap;line-height:1.2}
+.segmented button[aria-pressed=true]{color:var(--c);background:#2b2c3a;font-weight:650}
+.chartCard{margin-top:8px}
+.chartCard .plot{overflow:visible;padding:0}
+.chartCard .plot svg{width:100%;height:auto;min-width:0;display:block;font-size:11px;font-weight:450}
+.chartCard .plot .axis{fill:#b8bacb;font-size:10px}
+.chartCard .plot .gridline{stroke:#ffffff17;stroke-width:1}
+.chartCard .plot a:focus-visible circle{stroke:#fff;stroke-width:2}
+.historyList{position:relative;display:flex;flex-direction:column;gap:6px;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;scrollbar-color:#71748b #171824;padding:0 6px 0 0;margin-top:8px;-webkit-overflow-scrolling:touch}
+.historyList.scrollable{max-height:var(--history-height,320px);overflow-y:auto}
+.historyList .line{flex:0 0 auto;min-height:44px;margin:0}
+.historyList .line:focus-visible{outline-offset:-2px}
+.historyCaption{font-size:13px;color:#b8bacb;margin:4px 2px 6px}
+.historyList:focus-visible{outline:2px solid var(--c);outline-offset:2px;border-radius:8px}
+@media(max-width:350px){.exerciseCard{gap:9px;padding:12px}.exerciseMeta{gap:3px 5px}.segmented button{font-size:12px}}
+
+/* Minimal, consistent dashboard visibility controls. */
+.profile .profileName{display:inline-flex;align-items:center;gap:12px;min-height:44px;max-width:100%;text-align:left}
+.profileName b{min-width:0;overflow-wrap:anywhere}.profileName svg{flex:none;color:#b8bacb}
+.visibilityMenu,.helpMenu{background:#06070d;padding:4px 14px 8px;border-radius:12px;margin:12px 0}
+.visibilityMenu summary,.helpMenu>summary{font-size:17px;font-weight:600;min-height:44px}
+.visibilityMenu label{display:flex;align-items:center;gap:10px;min-height:44px;padding:4px 0;margin:0}
+.visibilityMenu input{flex:none;margin:0}
+.nutritionTable{width:100%;font-size:14px;text-align:center;margin:14px 0;border-spacing:4px 8px}
+.nutritionTable th{font-weight:550;line-height:1.2}.nutritionTable th:first-child{text-align:left}
+.nutritionOnly .hint:first-child{margin-top:0}
+.focusPurpose{font-size:17px;font-weight:550;line-height:1.45;color:#d4d0ee;margin:13px 4px 16px}
+
+.durationField{margin:10px 0 12px}
+.durationField>small{font-size:15px;margin-bottom:3px}
+.durationFields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.durationFields label{margin:0;font-size:13px}
+.durationFields input{margin-bottom:0}
+.focusTask{font-size:15px;color:#d4d0ee;margin:8px 0 12px;line-height:1.35;overflow-wrap:anywhere}
+
+.helpMenu>details{margin:0;border-top:1px solid #ffffff14}
+.helpMenu>details>summary{color:#d4d0ee;font-size:16px;min-height:44px;padding:11px 0}
+.helpMenu>details>small:last-child{padding-bottom:12px}
+.helpMenu .nutritionTable{font-size:13px;border-spacing:3px 8px}
+
+.exerciseHeader{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 3px 6px}
+.exerciseHeader h2{margin:0;min-width:0;overflow-wrap:anywhere}
+.exerciseHeader .editLink{flex:none;width:auto;min-width:56px;min-height:44px;background:transparent;color:var(--c);padding:10px 8px;margin:0;text-align:right;font-size:16px}
+.editSaveStatus{margin:8px 3px 14px;min-height:20px;font-size:14px;color:#b8bacb}
+.editSaveStatus.unsaved{color:#ffdc56}
+.exerciseCard .reorderGrip{width:36px;min-width:36px;height:44px;flex:none;background:transparent;color:#80859b;display:grid;place-items:center;margin:0;padding:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.reorderGrip svg{width:22px;height:22px;pointer-events:none}
+.exerciseList{position:relative;user-select:none;-webkit-user-select:none}
+.exerciseCard.dragPlaceholder{background:color-mix(in srgb,var(--c) 9%,#10111b);outline:1px dashed color-mix(in srgb,var(--c) 65%,transparent);outline-offset:-1px}
+.exerciseCard.dragPlaceholder>*{visibility:hidden}
+.exerciseCard.dragGhost{position:fixed;top:0;left:0;z-index:1000;margin:0;pointer-events:none;background:#242536;outline:1px solid var(--c);outline-offset:-1px;box-shadow:0 12px 30px #0009;will-change:transform;opacity:.98}
+.exerciseCard.dragGhost .reorderGrip{color:var(--c);cursor:grabbing}
+.titleLine{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin:17px 3px 8px}
+.titleLine h2{flex:0 1 auto;min-width:0;margin:0;overflow-wrap:anywhere}
+.titleLine small{flex:0 1 auto;min-width:0;white-space:normal;margin:0;font-size:13px;line-height:1.35}
+.titleLine .editSaveStatus{margin:0;min-height:0;font-size:13px}
+.titleLine .editSaveStatus.unsaved{flex-basis:100%;margin-top:3px}
+@media(max-width:350px){.titleLine{gap:4px 8px}.titleLine small{font-size:12px}}
+@media(max-width:350px){.exerciseCard .reorderGrip{width:30px;min-width:30px}.exerciseHeader{gap:6px}}
+.repScheme{font-size:14px;color:#c3bdd7;overflow-wrap:anywhere;margin:3px 3px 5px}
+.exerciseCard .exerciseOpen{min-height:44px}
+.exerciseOpen .repScheme{color:#c3bdd7;margin:4px 0 2px}
+/* One compact habit deck: the active card plus up to two decorative backs. */
+.habitCheckHeader{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px;margin:-3px 0 5px}
+.habitCheckHeader small{margin:0;font-size:12px;line-height:1.2}
+.habitCheckHeader .habitActions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-shrink:0}
+.habitNext{width:auto;min-width:61px;min-height:44px;margin:0;padding:4px 8px;display:inline-flex;align-items:center;justify-content:center;gap:5px;color:var(--c);background:transparent;font-size:14px;font-weight:650;white-space:nowrap;line-height:1}
+.habitNext svg{width:15px;height:15px;flex:none}
+.habitDeck{position:relative;isolation:isolate;margin:8px 0 5px;min-width:0;padding-bottom:0}
+.habitDeck[data-depth="2"]{padding-bottom:5px}
+.habitDeck[data-depth="3"]{padding-bottom:10px}
+.habitBack{position:absolute;background:#202032;border:1px solid #625891;border-radius:8px;height:calc(100% - 5px);pointer-events:none}
+.habitBack.layer1{z-index:1;inset:auto 5px 0}
+.habitDeck[data-depth="3"] .habitBack.layer1{bottom:5px}
+.habitBack.layer2{z-index:0;inset:auto 10px 0;background:#141422;border-color:#494067;height:calc(100% - 10px)}
+.habitFront{position:relative;z-index:2;border:1px solid color-mix(in srgb,var(--c) 42%,#1d1b32);background:color-mix(in srgb,var(--c) 11%,#11111e);border-radius:8px;min-height:48px;display:flex;align-items:center;padding:9px 11px;font-size:16px;font-weight:600;line-height:1.3;overflow-wrap:anywhere;box-shadow:0 2px 6px #0004}
+.habitFront .focusTask{margin:0;font-size:inherit;color:#e9e5ff}
+.habitFront .focusTask b{font-weight:500;color:#b8abc9}
+.habitOutgoing{position:absolute;inset:0 0 auto;z-index:4;pointer-events:none;animation:habitToBack .42s cubic-bezier(.36,.1,.25,1) both}
+.habitDeck.habitTransition[data-depth="2"] .layer1,.habitDeck.habitTransition[data-depth="3"] .layer2{visibility:hidden}
+/* The next card stays in place. The front card first moves out sideways, then
+   changes stacking layer while offset, and slides behind the stationary front. */
+.habitIncoming{animation:habitToFront .42s ease-out both}
+@keyframes habitToBack{
+ 0%{transform:translate(0,0) rotate(0) scale(1);opacity:1;z-index:4}
+ 46%{transform:translate(28%,-10px) rotate(5deg) scale(.96);opacity:1;z-index:4}
+ 47%{transform:translate(28%,-10px) rotate(5deg) scale(.96);opacity:1;z-index:0}
+ 78%{transform:translate(8%,7px) rotate(1deg) scale(.94);opacity:1;z-index:0}
+ 100%{transform:translate(0,10px) rotate(0) scale(.92);opacity:0;z-index:0}
+}
+@keyframes habitToFront{0%,47%{box-shadow:0 2px 6px #0004}75%{box-shadow:0 2px 9px #0007}100%{box-shadow:0 2px 6px #0004}}
+@media(max-width:350px){.habitCheckHeader .habitActions{gap:4px}.habitNext{min-width:55px;padding-inline:5px}.habitCheckHeader small{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.habitOutgoing{display:none}.habitIncoming{animation:none!important}}
+/* Only a saved result can start a stat animation. Other circles remain static. */
+.statPulse{animation:statPulse .65s ease-out;outline:1px solid transparent;outline-offset:-1px}
+.statPulse .ring{animation:statRingPulse .62s cubic-bezier(.15,.6,.3,1)}
+.levelUpFlash{color:var(--c);letter-spacing:.35px;font-weight:750}
+#msg.feedbackToast{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;border:1px solid #ffffff24;box-shadow:0 6px 24px #000b;font-size:15px;line-height:1.35;animation:toastAppear .16s ease-out}
+#msg.feedbackToast:empty{display:none}
+#msg.successToast::before{content:"";flex:none;width:12px;height:7px;border-left:2px solid #71e6be;border-bottom:2px solid #71e6be;transform:rotate(-45deg);margin:0 3px 4px 2px}
+@keyframes toastAppear{from{opacity:0;transform:translate(-50%,6px)}to{opacity:1;transform:translate(-50%,0)}}
+@media(prefers-reduced-motion:reduce){#msg.feedbackToast{animation:none}}
+#msg.levelUpToast{background:#161622;border:1px solid var(--c);color:#f6f7ff;width:min(calc(100% - 32px),390px);border-radius:12px;padding:12px 15px;box-shadow:0 8px 26px #0009;text-align:left;z-index:20}
+#msg.levelUpToast .statLevel{display:block;color:#f6f7ff;font-size:19px}
+#msg.levelUpToast .levelUpFlash{display:block;margin:4px 0 0;font-size:14px}
+#msg.levelUpToast .ring{width:62px}
+@keyframes statPulse{0%,100%{outline-color:transparent;box-shadow:none}32%{outline-color:var(--c);box-shadow:0 0 15px color-mix(in srgb,var(--c) 45%,transparent)}}
+@keyframes statRingPulse{0%,100%{transform:scale(1);filter:none}35%{transform:scale(1.13);filter:drop-shadow(0 0 9px var(--c))}65%{transform:scale(.99)}}
+@media(prefers-reduced-motion:reduce){.statPulse,.statPulse .ring{animation:none!important}.ring .progress{transition:none!important}}
+</style><main id="app"></main><aside role=status id=msg></aside><dialog class="mobileSheet" id="mobileSheet" aria-labelledby="sheetTitle"></dialog><script>
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),day=(d=new Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),keys=o=>Object.keys(o).sort(),last=o=>o[keys(o).at(-1)],key='fitness-local-v1'
+let data=JSON.parse(localStorage.getItem(key)||'null')||{start:day(),days:365,f:{},body:{},ex:[],lang:'en',status:0},page='home',i=0,date=day(),timer
+data.lang='en';
+const names=()=>['Strength','Cardio','Focus','Body & Nutrition'],colors=['#f1bcf4','#66e8f5','#9183ff','#b3ccff'],icons=['M12 21L3 12C-3 5 6-1 12 6C18-1 27 5 21 12Z','M14 1L2 14H10L8 23L22 9H14Z','M1 12Q12 -4 23 12Q12 28 1 12 M8 12a4 4 0 1 0 8 0a4 4 0 1 0-8 0'],statusList=()=>["—", "On Fire", "Couch Potato", "Locked In", "Running on Coffee", "Gym Goblin", "Leg Day Survivor", "Main Character Energy", "NPC Mode", "Battery at 1%", "Powered by Snacks", "Touching Grass"]
+// Previous Mood choices used numeric indexes. Keep retained choices by meaning.
+function moodSelection(){
+ const n=Number(data.status);
+ if(!Number.isInteger(n)||n<0)return 0;
+ return data.moodVersion===2?(n<statusList().length?n:0):({5:1,6:2,7:3,8:4}[n]??0);
+}
+
+function toast(s,success=true){const m=$('msg');m.className=!success||s.startsWith('↑')?'feedbackToast':'feedbackToast successToast';m.textContent=s;clearTimeout(timer);timer=setTimeout(()=>{m.textContent='';m.className=''},2400)}
+let habitIndex=0,homeHabitIndex=0;
+const habitFields=['start','days','f','focusTask','focusFrequencyHistory','focusPauses','focusOff','focusNewStart'];
+function allHabits(){return [data,...(Array.isArray(data.habits)?data.habits:[])]}
+function currentHabit(){return allHabits()[habitIndex]||data}
+function activeHabits(){return allHabits().filter(h=>!h.focusOff)}
+function pendingHabits(){return allHabits().map((h,j)=>!h.focusOff&&h.f[day()]==null?j:-1).filter(j=>j>=0)}
+function nextHomeHabit(){const pending=pendingHabits();return pending.includes(homeHabitIndex)?homeHabitIndex:pending[0]}
+function habitDeckDepth(n){return Math.max(1,Math.min(3,n))}
+function habitDeck(h,n){
+ const depth=habitDeckDepth(n),backs=Array.from({length:depth-1},(_,j)=>'<span class="habitBack layer'+(j+1)+'" aria-hidden="true"></span>').join('');
+ return '<div class="habitDeck" id="habitDeck" data-depth="'+depth+'">'+backs+'<div class="habitFront" id="habitFront" aria-live="polite">'+focusTaskMarkup(h)+'</div></div>'
+}
+function changeHabitCard(){
+ const top=window.scrollY,old=$('habitFront'),wasNext=document.activeElement?.id==='habitNext',reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const outgoing=!reduce&&old?.cloneNode?old.cloneNode(true):null;
+ render();window.scrollTo(0,top);
+ const deck=$('habitDeck'),front=$('habitFront');
+ if(wasNext&&$('habitNext')?.focus)$('habitNext').focus({preventScroll:true});
+ if(outgoing&&deck?.appendChild&&front?.classList){
+  outgoing.removeAttribute('id');outgoing.removeAttribute('aria-live');outgoing.setAttribute('aria-hidden','true');outgoing.classList.remove('habitIncoming');outgoing.classList.add('habitOutgoing');front.classList.add('habitIncoming');deck.classList.add('habitTransition');deck.appendChild(outgoing);
+  const remove=()=>{outgoing.remove();front.classList.remove('habitIncoming');deck.classList.remove('habitTransition')};
+  outgoing.addEventListener('animationend',remove,{once:true});setTimeout(remove,500)
+ }
+}
+function skipHabit(){const pending=pendingHabits();if(pending.length<2)return;const j=pending.indexOf(nextHomeHabit());homeHabitIndex=pending[(j+1)%pending.length];changeHabitCard()}
+function copyHabit(h){return Object.fromEntries(habitFields.filter(k=>h[k]!==undefined).map(k=>[k,h[k]]))}
+function replaceHabits(hs){const next={...data};for(const k of habitFields)delete next[k];Object.assign(next,copyHabit(hs[0]));if(hs.length>1)next.habits=hs.slice(1).map(copyHabit);else delete next.habits;const old=data;data=next;if(!persist()){data=old;return false}return true}
+function focusStart(h=currentHabit()){let first=keys(h.f)[0];return first&&first>= '2000-01-01'&&first<h.start?first:h.start}
+function focusPausedOn(d,h=currentHabit()){
+ return (Array.isArray(h.focusPauses)?h.focusPauses:[]).some(p=>p&&p.from<=d&&(!p.to||d<p.to));
+}
+// A frequency change applies from that date onward; old daily history stays intact.
+const validFrequency=n=>Number.isInteger(n)&&n>=1&&n<=7;
+function focusSchedule(h=currentHabit()){
+ const o=h.focusFrequencyHistory;
+ return o&&typeof o==='object'&&!Array.isArray(o)?Object.entries(o).filter(([d,n])=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&validFrequency(n)).sort(([a],[b])=>a.localeCompare(b)):[];
+}
+function focusFrequency(d=day(),h=currentHabit()){
+ return focusSchedule(h).filter(([k])=>k<=d).at(-1)?.[1]??7;
+}
+function shiftDay(k,n){const d=new Date(k+'T12:00:00');d.setDate(d.getDate()+n);return day(d)}
+function monday(k){const d=new Date(k+'T12:00:00');return shiftDay(k,-((d.getDay()+6)%7))}
+function weeklyPlan(start,freq){
+ const planned=7-(new Date(start+'T12:00:00').getDay()+6)%7;
+ return {freq,planned,target:Math.max(1,Math.ceil(freq*planned/7)),active:0,yes:0,earned:0};
+}
+function weeklyFocusStatus(k=day(),h=currentHabit()){
+ const freq=focusFrequency(k,h),change=focusSchedule(h).filter(([d])=>d<=k).at(-1)?.[0]??focusStart(h),start=[monday(k),focusStart(h),change].sort().at(-1),plan=weeklyPlan(start,freq);
+ let possible=0,yes=0;
+ for(let i=0;i<plan.planned;i++){
+   const d=shiftDay(start,i),answer=h.f[d];
+   if(!focusPausedOn(d,h)||answer!=null)possible++;
+   if(d<=k&&answer===true)yes++;
+ }
+ const target=Math.ceil(possible*plan.target/plan.planned);
+ return {freq,target,done:Math.min(target,yes)};
+}
+// The displayed count always uses the configured weekly target. Scoring still
+// prorates shortened first weeks, changes and pauses independently.
+function weeklyDisplayedStatus(k=day(),h=currentHabit()){
+ const freq=focusFrequency(k,h),start=monday(k);
+ const yes=keys(h.f).filter(d=>d>=start&&d<=k&&h.f[d]===true).length;
+ return {freq,target:freq,done:Math.min(freq,yes)};
+}
+function setFocusFrequency(n,h=currentHabit()){
+ if(!validFrequency(n))return false;
+ const k=day(),history=Object.fromEntries(focusSchedule(h)),previous=focusFrequency(shiftDay(k,-1),h);
+ if(n===previous)delete history[k];else history[k]=n;
+ if(Object.keys(history).length)h.focusFrequencyHistory=history;else delete h.focusFrequencyHistory;
+ return true;
+}
+function focusTimeline(end=day(),h=currentHabit()){
+ const history={},today=day(),schedule=focusSchedule(h);let p=0,idx=0,freq=7,plan=null;
+ const bound=v=>Math.max(0,Math.min(h.days*2,v));
+ for(let d=new Date(focusStart(h)+'T12:00:00');day(d)<=end;d.setDate(d.getDate()+1)){
+   const k=day(d),answer=h.f[k],next=shiftDay(k,1);
+   while(idx<schedule.length&&schedule[idx][0]<=k){freq=schedule[idx++][1];plan=null}
+   const active=answer!=null||(!focusPausedOn(k,h)&&k!==today);
+   if(freq===7){
+     if(active){p=bound(p+(answer===true?2:-1));history[k]=p}
+     continue;
+   }
+   if(!plan)plan=weeklyPlan(k,freq);
+   if(active){
+     plan.active++;
+     if(answer===true)plan.yes++;
+     // A fulfilled week earns its elapsed, non-paused days, never extra credit.
+     const earned=Math.min(plan.active*2,Math.min(plan.yes,plan.target)*plan.planned*2/plan.target);
+     p=bound(p+earned-plan.earned);plan.earned=earned;
+     history[k]=p;
+   }
+   const weekEnd=monday(next)!==monday(k),rateChanges=schedule[idx]?.[0]===next;
+   if(weekEnd&&k<today){
+     // Missing targets are assessed only after the week closes, not on rest days.
+     const deficit=Math.max(0,plan.active*2-plan.earned)/2;
+     if(deficit>1e-10){p=bound(p-deficit);history[k]=p}
+   }
+   if(weekEnd||rateChanges)plan=null;
+ }
+ return history;
+}
+function points(end=day(),h=currentHabit()){return last(focusTimeline(end,h))??0}
+function habitLevel(h=currentHabit()){return stableLevel(1+3*points(day(),h)/(2*h.days))}
+function updateHabitPause(h,paused){
+ const pauses=(Array.isArray(h.focusPauses)?h.focusPauses:[]).map(p=>({...p}));
+ const open=pauses.findLast(p=>!p.to);
+ if(paused&&!open)pauses.push({from:day()});
+ if(!paused&&open){if(open.from===day())pauses.splice(pauses.indexOf(open),1);else open.to=day()}
+ if(pauses.length||h.focusPauses!==undefined)h.focusPauses=pauses;
+}
+function setFocusVisible(visible){
+ const oldHidden=data.hideFocus,hs=allHabits(),oldPauses=hs.map(h=>h.focusPauses);
+ for(const h of hs)updateHabitPause(h,!visible||!!h.focusOff);
+ data.hideFocus=!visible;
+ if(persist()){reminded='';return true}
+ data.hideFocus=oldHidden;hs.forEach((h,j)=>{if(oldPauses[j]===undefined)delete h.focusPauses;else h.focusPauses=oldPauses[j]});return false
+}
+// Convert measurements to the same level scale, even when smaller is better.
+function performance(e,v=last(e.log)){
+ const a=e.a,direction=Math.sign(a[3]-a[0]);
+ for(let j=0;j<2;j++)if(direction*(v-a[j+1])<0)return j+1+(v-a[j])/(a[j+1]-a[j]);
+ return 3+(v-a[2])/(a[3]-a[2]);
+}
+// Levels are bounded; trends can still improve or decline beyond level targets.
+const visibilityFlags={photo:'hiddenPic',mood:'hideMood',strength:'hideStrength',cardio:'hideCardio',focus:'hideFocus',body:'hideBody',nutrition:'hideNutrition',buck:'hideBuckDev'};
+function shown(part){
+ const flag=visibilityFlags[part];
+ if(part==='body'||part==='nutrition')return !(data[flag]??data.hide??false);
+ return !data[flag];
+}
+function setVisible(part,visible){
+ if(part==='focus')return setFocusVisible(visible);
+ const flag=visibilityFlags[part];if(!flag)return false;
+ const old=data[flag];data[flag]=!visible;
+ if(persist()){if(part==='buck'){buckTempHidden=false;if(!visible&&old!==true)showBuckQuip()}return true}
+ if(old===undefined)delete data[flag];else data[flag]=old;
+ return false;
+}
+// Configure only the developer's share-approved PayPal.Me handle. No payment API,
+ // webhooks or account access. Nothing leaves the app until the user continues.
+const buckPayPalHandle='soerenrieckmann';
+function buckCents(raw){
+ const value=String(raw??'').trim().replace(',','.');
+ if(!/^(?:\d{1,6}(?:\.\d{1,2})?|\.\d{1,2})$/.test(value))return null;
+ const [whole,fraction='']=value.split('.'),cents=Number(whole||0)*100+Number(fraction.padEnd(2,'0'));
+ return Number.isSafeInteger(cents)&&cents>0?cents:null;
+}
+function buckBaseURL(handle=buckPayPalHandle){
+ return typeof handle==='string'&&/^[A-Za-z0-9]+$/.test(handle)?'https://www.paypal.me/'+handle:null;
+}
+function buckURL(raw,handle=buckPayPalHandle){
+ const cents=buckCents(raw),base=buckBaseURL(handle);
+ return cents===null||!base?null:base+'/'+buckDecimal(cents)+'EUR';
+}
+function buckLinkAttrs(url){return url?'href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"':'aria-disabled="true"'}
+const buckSteps=[1,5,10,20,50,100,150,200,300,400,500];
+let buckStep=5,buckTempHidden=false,buckQuipIndex=null;
+const buckQuips=[
+ "Well, shit. Guess it's instant noodles again.",
+ "Aw, man. Unpaid side quest.",
+ "My wallet just lost a level.",
+ "Guess it's budget mode from here.",
+ "Come on, man. That's one less protein shake.",
+ "Ouch. Right in the wallet.",
+ "Guess my pre-workout drink is water now.",
+ "Looks like I'm cutting. Financially.",
+ "Damn. There goes my snack budget.",
+ "Bro, I built a whole app for your one euro."
+];
+function showBuckQuip(){
+ if(buckQuipIndex===null){
+  buckQuipIndex=0;
+  try{const saved=localStorage.getItem('fitness-buck-quip-v1');if(saved!==null&&/^\d+$/.test(saved)&&+saved<buckQuips.length)buckQuipIndex=+saved}catch{}
+ }
+ toast(buckQuips[buckQuipIndex],false);buckQuipIndex=(buckQuipIndex+1)%buckQuips.length;
+ try{localStorage.setItem('fitness-buck-quip-v1',String(buckQuipIndex))}catch{}
+}
+const buckDecimal=cents=>Math.floor(cents/100)+'.'+String(cents%100).padStart(2,'0');
+const buckLabel=cents=>'€'+(cents%100?buckDecimal(cents):String(cents/100));
+function updateBuckSlider(raw){
+ const step=Number(raw);
+ if(!Number.isInteger(step)||step<0||step>=buckSteps.length)return;
+ buckStep=step;const cents=buckSteps[step],slider=$('buckSlider'),label=$('buckActionAmount'),link=$('buckActionLink'),url=buckURL(buckDecimal(cents));
+ if(slider)slider.setAttribute('aria-valuetext',buckLabel(cents));
+ if(label)label.textContent=buckLabel(cents);
+ if(link&&url)link.setAttribute('href',url);
+}
+function buckCard(){
+ const cents=buckSteps[buckStep],amount=buckLabel(cents),destination=buckURL(buckDecimal(cents)),base=buckBaseURL();
+ return '<section class="buckCard" aria-label="Buck the Dev"><div class="buckArt" aria-hidden="true"><span class="note"><b>€</b></span><span class="note"><b>€</b></span><span class="note"><b>€</b></span></div><button type="button" class="buckDismiss" aria-label="Dismiss Buck the Dev for now" onclick="hideBuck()">×</button><p>You got the gains.<br>I got the bills.</p><p class="buckJoke">My bank account is losing gains.</p><a class="buckAction" id="buckActionLink" '+buckLinkAttrs(destination)+'>Buck the Dev · <span id="buckActionAmount">'+amount+'</span></a><div class="buckRange"><input id="buckSlider" type="range" min="0" max="10" step="1" value="'+buckStep+'" aria-label="Support amount" aria-valuetext="'+amount+'" oninput="updateBuckSlider(this.value)"><div class="buckRangeLabels" aria-hidden="true"><span>€0.01</span><span>€1</span><span>€5</span></div></div><div class="buckDirect">Opens PayPal'+(base?' · <a '+buckLinkAttrs(base)+' aria-label="Enter another amount on PayPal">Other amount</a>':'')+'</div></section>';
+}
+function hideBuck(){if(page!=='home'||buckTempHidden||!shown('buck')||!buckBaseURL())return;buckTempHidden=true;render();showBuckQuip()}
+function bodyName(){return shown('body')?(shown('nutrition')?'Body & Nutrition':'Body'):'Nutrition'}
+let visibilityOpen=false;
+function visibilitySettings(){
+ return '<details id="visibilityMenu" class="visibilityMenu" '+(visibilityOpen?'open':'')+' ontoggle="visibilityOpen=this.open"><summary>Dashboard visibility</summary>'+Object.keys(visibilityFlags).filter(part=>part!=='buck'||!!buckBaseURL()).map(part=>'<label><input type="checkbox" id="show'+part[0].toUpperCase()+part.slice(1)+'" data-visibility="'+part+'" '+(shown(part)?'checked':'')+'> Show '+(part==='buck'?'Buck the Dev':part[0].toUpperCase()+part.slice(1))+'</label>').join('')+'<small>Hidden sections keep their history. Focus progress is paused while hidden.</small></details>';
+}
+function score(e,v=last(e.log)){return Math.max(1,Math.min(4,performance(e,v)))}
+const measuredExercises=c=>data.ex.filter(e=>e.c===c&&!e.off&&keys(e.log).length)
+function stableLevel(v){const nearest=Math.round(v);return Math.abs(v-nearest)<1e-10?nearest:v}
+function level(c){
+ if(c===2){const hs=activeHabits();return hs.length?stableLevel(hs.reduce((sum,h)=>sum+habitLevel(h),0)/hs.length):1}
+ const es=measuredExercises(c);
+ return es.length?stableLevel(es.reduce((sum,e)=>sum+score(e),0)/es.length):1
+}
+// Compare equal windows of dated results per active exercise.
+function exerciseTrend(e){
+ const dates=keys(e.log),n=dates.length>=6?3:dates.length>=4?2:0;
+ if(!n)return null;
+ const average=ds=>ds.reduce((sum,d)=>sum+performance(e,e.log[d]),0)/n;
+ return average(dates.slice(-n))-average(dates.slice(-2*n,-n));
+}
+function gainTrend(c){
+ const changes=measuredExercises(c).map(exerciseTrend).filter(x=>x!==null&&Number.isFinite(x));
+ if(!changes.length)return null;
+ const delta=changes.reduce((sum,n)=>sum+n,0)/changes.length;
+ return Math.abs(delta)<1e-9?0:Math.sign(delta)
+}
+function ringProgress(l){return l>=4?100:Math.max(0,Math.min(100,(l-Math.floor(l))*100))}
+function ring(c,l){
+ const p=ringProgress(l),label=l>=4?100:Math.min(99,Math.round(p));
+ return '<svg class=ring data-stat="'+c+'" viewBox="0 0 80 80" aria-label="'+label+'%"><g fill=none stroke=currentColor stroke-width="8"><circle cx=40 cy=40 r=35 opacity=".13"/><circle class=progress cx=40 cy=40 r=35 pathLength="100" stroke-dasharray="'+p+' 100" transform="rotate(-90 40 40)"/></g><path fill=currentColor fill-rule=evenodd transform="translate(27 27) scale(1.1)" d="'+icons[c]+'"/></svg>'
+}
+// A level-up is a real whole-category milestone, not a regular render or edit.
+function statChangePlan(before,after){
+ if(!Number.isFinite(before)||!Number.isFinite(after)||Math.abs(before-after)<1e-10)return null;
+ const from=Math.floor(before),to=Math.floor(after);
+ return {from,to,oldFill:ringProgress(before),newFill:ringProgress(after),up:to>from,same:from===to}
+}
+function supportedHaptic(){if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')try{navigator.vibrate(45)}catch{}}
+let statEffectId=0;
+function animateSavedStat(c,before){
+ const plan=c==null?null:statChangePlan(before,level(c));
+ if(!plan){toast('Saved');return}
+ const {from,to,oldFill,newFill,up,same}=plan,levelText=n=>'Level '+n+'/4',job=++statEffectId;
+ let svg=document.querySelector?.('#app .ring[data-stat="'+c+'"]'),holder=svg?.closest('.daily')||svg?.closest('section,button'),popup=false;
+ if(up&&!svg&&typeof document.querySelector==='function'){
+   const m=$('msg');clearTimeout(timer);m.className='levelUpToast';m.style.setProperty('--c',colors[c]);
+   m.innerHTML='<div class="row"><div><span class="title">'+names()[c]+'</span><span class="statLevel">'+levelText(from)+'</span><span class="levelUpFlash" data-level-feedback>↑ Progress</span></div>'+ring(c,before)+'</div>';
+   svg=m.querySelector('.ring');holder=m;popup=true;
+   timer=setTimeout(()=>{if(m.classList.contains('levelUpToast')){m.textContent='';m.className=''}},2400);
+ }else if(up){toast('↑ '+names()[c]+' · '+levelText(to))}else toast('Saved');
+ if(!svg||!holder){if(up)supportedHaptic();return}
+ const progress=svg.querySelector('circle.progress'),levelLabel=holder.querySelector('.statLevel'),hint=popup?null:holder.querySelector('.hint');
+ if(!progress){if(up)supportedHaptic();return}
+ // When the user navigates or skips, the previous DOM is detached: no stale effect
+ // may modify a newly-rendered card, play a second animation, or roll back an actual level.
+ const live=()=>svg.isConnected&&job===statEffectId;
+ const reduced=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const set=(p,motion)=>{progress.style.transition=motion?'stroke-dasharray .36s ease-out':'none';progress.style.strokeDasharray=p+' 100';svg.setAttribute('aria-label',(p>=100?100:Math.min(99,Math.round(p)))+'%')};
+ const later=(ms,fn)=>setTimeout(()=>{if(live())fn()},ms);
+ const finish=()=>{if(levelLabel)levelLabel.textContent=levelText(to);set(newFill,false)};
+ if(!up){if(same&&!reduced){set(oldFill,false);later(42,()=>set(newFill,true));later(450,finish)}return}
+ const oldHint=hint?.innerHTML;
+ function pulse(){
+   if(levelLabel)levelLabel.textContent=levelText(to);
+   if(hint){hint.innerHTML='<span class="levelUpFlash">↑ LEVEL UP</span>'}else if(popup){const feedback=holder.querySelector('[data-level-feedback]');if(feedback)feedback.textContent='↑ LEVEL UP'}
+   if(!reduced)holder.classList.add('statPulse');
+   supportedHaptic();
+   later(1000,()=>{holder.classList.remove('statPulse');if(hint)hint.innerHTML=oldHint});
+ }
+ if(reduced){finish();pulse();return}
+ if(levelLabel)levelLabel.textContent=levelText(from);
+ set(oldFill,false);
+ later(50,()=>set(100,true));
+ later(430,()=>{set(to===4?100:0,false);pulse();if(to<4)later(65,()=>set(newFill,true));later(460,finish)});
+}
+// Time values remain stored as decimal minutes. Only their entry and display change.
+const minuteUnit=u=>/^(mins?\.?|minutes?)$/i.test(String(u??'').trim());
+const durationMode=(u,c)=>c===1&&minuteUnit(u);
+function durationParts(v){
+ if(v==null||v===''||!Number.isFinite(+v)||+v<0)return ['',''];
+ const total=Math.round(+v*60*1000)/1000,minutes=Math.floor(total/60),seconds=Math.round((total-minutes*60)*1000)/1000;
+ return [String(minutes),String(seconds)]
+}
+function formatDuration(v){
+ const seconds=Math.round(+v*60);
+ return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0')
+}
+function resultLabel(v,u,c){
+ return durationMode(u,c)?formatDuration(v)+' min':Number(v).toLocaleString('en-GB',{maximumFractionDigits:8})+' '+u;
+}
+function exampleAttribute(v){return v===undefined?'':' placeholder="e.g. '+esc(v)+'"'}
+function measurementField(id,label,v,u,c,example){
+ if(!durationMode(u,c))return num(id,label,v,example);
+ const [m,sec]=durationParts(v),[em,es]=durationParts(example);
+ return '<div class="durationField" role="group" aria-label="'+esc(label)+'"><small>'+esc(label)+'</small><div class="durationFields">'+field(id+'Min','Minutes',m,'number','inputmode="numeric" min="0" step="1"'+exampleAttribute(em||undefined))+field(id+'Sec','Seconds',sec,'number','inputmode="decimal" min="0" max="59.999" step="any"'+exampleAttribute(es||undefined))+'</div></div>'
+}
+function measurementValue(id,u,c,original){
+ if(!durationMode(u,c)){
+  const s=val(id);return s!==''&&Number.isFinite(+s)?+s:NaN;
+ }
+ const m=val(id+'Min'),sec=val(id+'Sec'),a=m===''?0:+m,b=sec===''?0:+sec;
+ if((m===''&&sec==='')||!Number.isSafeInteger(a)||a<0||!Number.isFinite(b)||b<0||b>=60)return NaN;
+ const prior=durationParts(original);
+ // Do not round an existing decimal value merely by saving an unchanged form.
+ if(prior[0]!==''&&a===+prior[0]&&b===+prior[1])return +original;
+ return a+b/60;
+}
+let goalFormat=false;
+function goalExamples(unit,c){
+ const u=String(unit??'').trim().toLowerCase();
+ if(c===1){if(!u||minuteUnit(u))return [40,35,30,25];if(/^(s|sec|second)s?$/.test(u))return [60,50,45,40];if(/^(m|meter|metre)s?$/.test(u))return [100,250,500,1000];return [2,4,6,8]}
+ if(/(rep|push.?up|pull.?up)/.test(u))return [5,10,15,20];
+ return [40,60,80,100]
+}
+function goalFields(unit,c,values=[]){
+ goalFormat=durationMode(unit,c);const examples=goalExamples(unit,c);
+ return [0,1,2,3].map(j=>measurementField('a'+j,'Level '+(j+1),values[j],unit,c,examples[j])).join('')
+}
+function updateGoalFields(){
+ if(page!=='edit')return;
+ const category=data.ex[i]?.c??newC,unit=val('unit'),mode=durationMode(unit,category),box=$('goalFields');
+ if(!box)return;
+ if(mode===goalFormat){if(!mode)goalExamples(unit,category).forEach((v,j)=>{const el=$('a'+j);if(el)el.placeholder='e.g. '+v});return}
+ const priorUnit=goalFormat?'minutes':'numeric';
+ const values=[0,1,2,3].map(j=>measurementValue('a'+j,priorUnit,category,data.ex[i]?.a[j]));
+ box.innerHTML=goalFields(unit,category,values.map(v=>Number.isFinite(v)?v:undefined));
+}
+let quickEntry=false,quickFocusEntry=false,editDirty=false;
+function openQuickEntry(j){quickEntry=true;go('entry',j)}
+function openHabit(j,p='habit'){habitIndex=j;go(p,2)}
+function openQuickFocusEntry(j=0){habitIndex=j;quickFocusEntry=true;go('focusEntry',2)}
+function focusEntryReturn(){return quickFocusEntry?'cat':'habit'}
+function go(p,j=0,d=day()){
+ if(page==='edit'&&data.ex[i]&&p!=='edit'&&editDirty&&!autoSaveExercise()&&!confirm('The latest changes could not be saved. Go back and keep the last valid settings?'))return;
+ if(page==='habitEdit'&&p!=='habitEdit'&&editDirty&&!autoSaveHabit()&&!confirm('The latest changes could not be saved. Go back and keep the last valid settings?'))return;
+ if(p==='edit'||p==='habitEdit')editDirty=false;
+ if(p==='home'&&(page!=='home'||d!==date))buckTempHidden=false;
+ if(p==='profile'&&page!=='profile')visibilityOpen=false;if(p!=='entry')quickEntry=false;if(p!=='focusEntry')quickFocusEntry=false;page=p;i=j;date=d;if(p==='cat'||p==='home')habitIndex=0;if(p==='home'&&shown('focus')&&pendingHabits().length)advanceQuip();render();window.scrollTo(0,0);if(p==='home')check()}
+function save(p,j,c,old){try{localStorage.setItem(key,JSON.stringify(data))}catch{alert('Storage full. Changes are temporary.');return}let keep=p===page&&['cat','habit','exercise','body'].includes(p);go(p,j,keep?date:day());animateSavedStat(c,old)}
+const btn=(s,a,cl='')=>'<button class="'+cl+'" onclick="'+a+'">'+s+'</button>',field=(id,l,v='',type='text',extra='')=>'<label>'+l+'<input id="'+id+'" type="'+type+'" value="'+esc(v)+'" '+extra+'></label>',num=(id,l,v,example)=>field(id,l,v,'number','inputmode="decimal" step="any" min="0"'+exampleAttribute(example)),sel=(id,l,a,v)=>choiceField(id,l,a,v),val=id=>$(id).value.trim(),ok=(a='submitForm()')=>btn('Save',a,'primary'),back=(p='home',j=0)=>btn('‹ '+(p==='home'?'Fitness':names()[j]),"go('"+p+"',"+j+")",'back'),picker=(p,min='')=>dateField(p,min)
+const glyph=(kind)=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18"/>',chevron:'<path d="m9 6 6 6-6 6"/>',upload:'<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',download:'<path d="M12 4v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'}[kind]||'')+'</svg>'
+const dateLabel=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})
+function dateField(p,min){
+ return '<label id="dateLabel">Date</label><input id="date" type="hidden" value="'+esc(date)+'" data-min="'+esc(min)+'"><button type="button" class="control" aria-labelledby="dateLabel dateValue" aria-haspopup="dialog" onclick="openCalendar(\''+p+'\')"><span id="dateValue">'+dateLabel(date)+'</span>'+glyph('calendar')+'</button>'
+}
+function choiceField(id,label,options,selected){
+ let idx=Number.isInteger(+selected)&&options[+selected]!==undefined?+selected:0;
+ return '<label id="'+id+'Label">'+esc(label)+'</label><input id="'+id+'" type="hidden" value="'+idx+'"><button type="button" class="control" data-choice="'+esc(id)+'" data-options="'+esc(JSON.stringify(options))+'" data-label="'+esc(label)+'" aria-labelledby="'+id+'Label '+id+'Value" aria-haspopup="dialog" onclick="openChoices(this)"><span id="'+id+'Value">'+esc(options[idx])+'</span>'+(id==='mood'?'':glyph('chevron'))+'</button>'
+}
+function fileField(id,label,action,accept,extra=''){
+ return '<label id="'+id+'Label">'+esc(label)+'</label><input hidden id="'+id+'" type="file" accept="'+esc(accept)+'" '+extra+'><button type="button" class="control fileAction" aria-labelledby="'+id+'Label '+id+'Action" onclick="$(\''+id+'\').click()"><span id="'+id+'Action">'+esc(action)+'</span>'+glyph('upload')+'</button>'
+}
+function timeField(){
+ return '<label id="remLabel">From</label><input id="rem" type="hidden" value="'+esc(data.rem)+'"><button type="button" class="control" aria-labelledby="remLabel remValue" aria-haspopup="dialog" onclick="openTime()"><span id="remValue">'+esc(data.rem)+'</span>'+glyph('clock')+'</button>'
+}
+function sheet(title,content,accent){
+ const el=$('mobileSheet');
+ el.style.setProperty('--c',accent||$('app').style.getPropertyValue('--c')||'#66e8f5');
+ el.innerHTML='<div class="sheetHandle" aria-hidden="true"></div><div class="sheetHead"><h2 id="sheetTitle">'+esc(title)+'</h2><button type="button" onclick="closeSheet()">Cancel</button></div>'+content;
+ if(!el.open)el.showModal();
+}
+function closeSheet(){const el=$('mobileSheet');if(el.open)el.close()}
+$('mobileSheet').addEventListener('click',e=>{if(e.target===$('mobileSheet')){const r=e.target.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)closeSheet()}})
+let calendarState=null,activeChoice=null;
+function openCalendar(target){
+ const d=new Date(date+'T12:00:00');
+ calendarState={target,min:$('date').dataset.min||'',year:d.getFullYear(),month:d.getMonth()};
+ drawCalendar();
+}
+function drawCalendar(){
+ const {year,month,min}=calendarState,first=new Date(year,month,1,12),lastDay=new Date(year,month+1,0,12).getDate(),offset=(first.getDay()+6)%7,max=day();
+ const monthTitle=first.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
+ let slots=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(w=>'<span class="weekday">'+w+'</span>').join('')+'<span aria-hidden="true"></span>'.repeat(offset);
+ for(let n=1;n<=lastDay;n++){
+   const k=day(new Date(year,month,n,12)),disabled=k>max||!!min&&k<min;
+   slots+='<button type="button" class="'+(k===max?'today':'')+'" aria-label="'+dateLabel(k)+'" aria-pressed="'+(k===date)+'" '+(disabled?'disabled':'')+' onclick="pickDate(\''+k+'\')">'+n+'</button>'
+ }
+ const nav=(delta,label,symbol)=>{const a=new Date(year,month+delta,1,12),b=new Date(year,month+delta+1,0,12),disabled=day(a)>max||!!min&&day(b)<min;return '<button type="button" aria-label="'+label+'" '+(disabled?'disabled':'')+' onclick="moveCalendar('+delta+')">'+symbol+'</button>'};
+ sheet('Select date','<div class="calendarNav">'+nav(-12,'Previous year','«')+nav(-1,'Previous month','‹')+'<strong aria-live="polite">'+monthTitle+'</strong>'+nav(1,'Next month','›')+nav(12,'Next year','»')+'</div><div class="calendarGrid">'+slots+'</div><button type="button" class="sheetToday" onclick="pickDate(day())">Today</button>');
+}
+function moveCalendar(delta){const d=new Date(calendarState.year,calendarState.month+delta,1,12);calendarState.year=d.getFullYear();calendarState.month=d.getMonth();drawCalendar()}
+function pickDate(k){if(k>day()||calendarState.min&&k<calendarState.min)return;closeSheet();if(k!==date)go(calendarState.target,i,k)}
+function openChoices(button){
+ const id=button.dataset.choice,options=JSON.parse(button.dataset.options);
+ activeChoice={id,options};
+ sheet(button.dataset.label,'<div class="sheetList">'+options.map((name,j)=>'<button type="button" aria-pressed="'+(String(j)===val(id))+'" onclick="chooseOption('+j+')"><span>'+esc(name)+'</span>'+(String(j)===val(id)?'<span aria-hidden="true">✓</span>':'')+'</button>').join('')+'</div>',id==='mood'?'#55eaaa':undefined);
+}
+function chooseOption(j){const {id,options}=activeChoice,el=$(id);if(!el||options[j]===undefined)return;closeSheet();el.value=j;$(id+'Value').textContent=options[j];el.dispatchEvent(new Event('change',{bubbles:true}))}
+function openTime(){
+ const [hour,minute]=val('rem').split(':');
+ sheet('Reminder time','<div class="timeFields"><label>Hour (0–23)<input id="timeHour" type="number" inputmode="numeric" min="0" max="23" step="1" value="'+esc(+hour)+'"></label><label>Minute (0–59)<input id="timeMinute" type="number" inputmode="numeric" min="0" max="59" step="1" value="'+esc(+minute)+'"></label></div><small id="timeError" role="status"></small><button type="button" class="primary" onclick="saveTime()">Done</button>');
+}
+function saveTime(){let h=val('timeHour'),m=val('timeMinute');if(h===''||m===''||!Number.isInteger(+h)||!Number.isInteger(+m)||+h<0||+h>23||+m<0||+m>59){$('timeError').textContent='Enter a valid time.';return}const el=$('rem');el.value=String(+h).padStart(2,'0')+':'+String(+m).padStart(2,'0');$('remValue').textContent=el.value;closeSheet();el.dispatchEvent(new Event('change',{bubbles:true}))}
+
+function displayPercent(v){return v>=100?100:Math.max(0,Math.min(99.9,Math.round(v*10)/10))}
+function percent(n,h=currentHabit()){return displayPercent(n*50/h.days)}
+function hint(c){if(c===2){const hs=activeHabits(),goal=displayPercent((level(2)-1)*100/3)+'% of goal',w=hs.length===1?weeklyDisplayedStatus(day(),hs[0]):null;return '<span class=compactLine><span>'+goal+'</span><small>'+(w?w.done+'/'+w.target+' this week':hs.length?hs.length+' active habits':'All habits paused')+'</small></span>'}
+let active=data.ex.filter(e=>e.c===c&&!e.off)
+if(!active.length)return 'Set your first goal'
+let latest=active.map(e=>keys(e.log).at(-1)).filter(Boolean).sort().at(-1)
+if(!latest)return 'Log your first result'
+let delta=gainTrend(c)
+let trend=delta>0?'↑ Making Gains':delta<0?'↓ Losing Gains':'→ Maintaining Gains'
+let stamp=dateLabel(latest)
+return '<span class=compactLine><span>'+(delta!==null?trend:'Building History')+'</span><small>'+'Last entry'+' · <time datetime="'+esc(latest)+'" title="'+esc(latest)+'">'+stamp+'</time></small></span>'}
+function focusTask(h=currentHabit()){return typeof h.focusTask==='string'?h.focusTask.trim():''}
+function habitName(h=currentHabit()){return focusTask(h)||'Daily check-in'}
+function hasCustomHabit(h=currentHabit()){return !!focusTask(h)||h.days!==365||focusSchedule(h).length>0||!!h.focusOff||allHabits().length>1}
+function focusTaskMarkup(h=currentHabit()){return focusTask(h)?'<div class=focusTask><b>Habit:</b> '+esc(focusTask(h))+'</div>':''}
+function card(c){
+let l=level(c),content='<span class=row><span style="font-size:21px"><span class=title>'+names()[c]+'</span><br><span class="statLevel">Level '+Math.floor(l)+'/4</span></span>'+ring(c,l)+'</span>'
+if(page==='home'&&c===2){
+const pending=pendingHabits(),active=activeHabits(),j=nextHomeHabit(),h=allHabits()[j],open=pending.length>0;
+let question=open?'<div class=prompt>'+(active.length>1?'<div class="habitCheckHeader"><small>DAILY CHECK-IN</small><span class="habitActions"><small>'+(active.length-pending.length)+'/'+active.length+' answered</small>'+(pending.length>1?'<button type="button" class="habitNext" id="habitNext" aria-label="Skip for now, next habit" title="Next habit" onclick="skipHabit()">Next '+glyph('chevron')+'</button>':'')+'</span></div>':'')+'<b>'+(focusTask(h)?'Did you stick to your habit today?':'Did you stay on track today?')+'</b>'+(focusTask(h)?habitDeck(h,pending.length):'')+'<div class=row>'+btn('Yes','focusDay(true,'+j+')','primary')+btn('No','focusDay(false,'+j+')','no')+'</div></div>':''
+
+return '<section id=daily class=daily style="--c:'+colors[c]+'">'+btn(content+'<span class="hint row">'+hint(c)+'</span>',"go('cat',2)",'openFocus')+question+(open?'<div class=quote id=focusQuip>'+esc(quip())+'</div>':'')+'</section>'}
+if(page==='home')return '<button class=card style="--c:'+colors[c]+'" onclick="go(\'cat\','+c+')">'+content+'<span class=hint>'+hint(c)+'</span></button>'
+let j=data.ex.findIndex(e=>e.c===c&&!e.off),empty=c<2&&!data.ex.some(e=>e.c===c&&!e.off&&keys(e.log).length)
+if(empty)return btn(content,j<0?"newC=i;go('edit',-1)":"go('exercise',"+j+")",'card').replace('<button','<button aria-label="'+names()[c]+' · '+hint(c)+'"')
+return '<section>'+content+'<span class=hint>'+hint(c)+'</span></section>'}
+function exerciseLevelMarkup(e){
+ if(!keys(e.log).length)return e.off?'<span class="exerciseMeta"><span class="paused"><span class="pauseIcon" aria-hidden="true"></span>Paused</span></span>':'';
+ return levelMeta(stableLevel(score(e)),e.off)
+}
+function levelMeta(l,paused=false){
+ const p=ringProgress(l),pct=l>=4?100:Math.min(99,Math.round(p));
+ return '<span class="exerciseMeta"><span class="exerciseLevel">Level '+Math.floor(l)+'/4</span><span class="meter" aria-hidden="true"><span style="width:'+p+'%"></span></span><span '+(l>=4?'class=score':'')+'>'+(l>=4?'✓ Fulfilled':pct+'%')+'</span>'+(paused?'<span class="paused"><span class="pauseIcon" aria-hidden="true"></span>Paused</span>':'')+'</span>'
+}
+function habitSummary(h=currentHabit()){const w=weeklyDisplayedStatus(day(),h),progress=h.focusOff?w.freq+'× per week':w.done+'/'+w.target+' this week';return progress+' · '+h.days+'-day goal'}
+function habitCard(h=currentHabit(),j=habitIndex,sortable=false){
+ const name=habitName(h),grip=sortable?reorderGrip(name,j):'';
+ return '<section class="exerciseCard'+(h.focusOff?' isPaused':'')+'" data-order-index="'+j+'">'+grip+'<button type="button" class="exerciseOpen" onclick="openHabit('+j+')"><b>'+esc(name)+'</b>'+levelMeta(habitLevel(h),!!h.focusOff)+'<small>'+habitSummary(h)+'</small></button><button type="button" class="quickLog" aria-label="Log habit: '+esc(name)+'" title="Log habit" onclick="openQuickFocusEntry('+j+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></section>'
+}
+function habitList(){const hs=allHabits();return sortableList(hs.map((h,j)=>habitCard(h,j,hs.length>1)).join(''))}
+function focusAnswerLabel(d){const h=currentHabit();return h.f[d]===true?'Yes':h.f[d]===false?'No':focusPausedOn(d,h)?'Paused':'No check-in'}
+function categorySlots(c){if(c===2)return allHabits().map((_,j)=>j);return data.ex.map((e,j)=>e.c===c?j:-1).filter(j=>j>=0)}
+function reorderExercises(c,order){
+ const slots=categorySlots(c);
+ if(order.length!==slots.length||new Set(order).size!==slots.length||!order.every(j=>slots.includes(j)))return false;
+ if(order.every((j,k)=>j===slots[k]))return true;
+ if(c===2){const hs=allHabits();if(!replaceHabits(order.map(j=>hs[j])))return false;for(const k of Object.keys(historyRange))if(k.startsWith('habit:'))delete historyRange[k];habitIndex=0;homeHabitIndex=0;return true}
+ const previous=data.ex,next=previous.slice();
+ slots.forEach((j,k)=>next[j]=previous[order[k]]);
+ data.ex=next;
+ if(!persist()){data.ex=previous;return false}
+ const ranges=order.map(j=>historyRange['exercise:'+j]);
+ slots.forEach((j,k)=>{if(ranges[k]===undefined)delete historyRange['exercise:'+j];else historyRange['exercise:'+j]=ranges[k]});
+ return true;
+}
+let dragState=null;
+function beginExerciseDrag(ev,j){
+ if(page!=='cat'||i>2||!ev.isPrimary||ev.button!==0||dragState||categorySlots(i).length<2)return;
+ const list=$('exerciseList'),row=ev.currentTarget.closest('[data-order-index]');
+ if(!list||!row)return;
+ ev.preventDefault();
+ dragState={list,row,id:ev.pointerId,startY:ev.clientY,y:ev.clientY,c:i,active:false,frame:null,ghost:null,animations:new Map()};
+ try{list.setPointerCapture(ev.pointerId)}catch{dragState=null}
+}
+function positionDragGhost(d){
+ if(d.ghost)d.ghost.style.transform='translate3d(0,'+(d.y-d.grabOffset)+'px,0)'
+}
+function liftExercise(d){
+ const rect=d.row.getBoundingClientRect(),ghost=d.row.cloneNode(true);
+ d.grabOffset=d.startY-rect.top;
+ ghost.classList.add('dragGhost');ghost.removeAttribute('data-order-index');ghost.setAttribute('aria-hidden','true');ghost.inert=true;
+ ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ ghost.style.left=rect.left+'px';ghost.style.width=rect.width+'px';ghost.style.setProperty('--c',getComputedStyle(d.list).getPropertyValue('--c'));
+ d.ghost=ghost;document.body.appendChild(ghost);d.row.classList.add('dragPlaceholder');positionDragGhost(d)
+}
+function reorderAtPointer(){
+ const d=dragState;if(!d?.active)return;
+ positionDragGhost(d);
+ const other=[...d.list.children].filter(row=>row!==d.row),top=d.list.getBoundingClientRect().top;
+ // Use layout positions, not the temporarily animated visual positions.
+ const target=other.find(row=>d.y<top+row.offsetTop+row.offsetHeight/2)||null;
+ if(d.row.nextElementSibling===target)return;
+ const reduce=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const positions=new Map(other.map(row=>[row,row.getBoundingClientRect().top]));
+ for(const animation of d.animations.values())animation.cancel();
+ d.animations.clear();
+ d.list.insertBefore(d.row,target);
+ if(!reduce){
+  for(const row of other){
+   const delta=positions.get(row)-row.getBoundingClientRect().top;
+   if(Math.abs(delta)>1&&typeof row.animate==='function'){
+    const anim=row.animate([{transform:'translateY('+delta+'px)'},{transform:'translateY(0)'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'});
+    d.animations.set(row,anim);
+    anim.onfinish=()=>{if(d.animations.get(row)===anim)d.animations.delete(row)}
+   }
+  }
+ }
+}
+function dragAutoScroll(){
+ const d=dragState;if(!d?.active)return;
+ const edge=76,view=window.innerHeight;
+ const delta=d.y<edge?-Math.min(18,Math.max(0,(edge-d.y)/3)):d.y>view-edge?Math.min(18,Math.max(0,(d.y-(view-edge))/3)):0;
+ if(delta){window.scrollBy(0,delta);reorderAtPointer()}
+ d.frame=requestAnimationFrame(dragAutoScroll)
+}
+function moveExerciseDrag(ev){
+ const d=dragState;if(!d||d.id!==ev.pointerId)return;
+ d.y=ev.clientY;
+ if(!d.active&&Math.abs(d.y-d.startY)>=5){d.active=true;liftExercise(d);d.frame=requestAnimationFrame(dragAutoScroll)}
+ if(d.active){ev.preventDefault();reorderAtPointer()}
+}
+function finishExerciseDrag(ev,commit){
+ const d=dragState;if(!d||d.id!==ev.pointerId||ev.type==='lostpointercapture'&&ev.target!==d.list)return;
+ dragState=null;if(d.frame!==null)cancelAnimationFrame(d.frame);if(d.ghost)d.ghost.remove();for(const animation of d.animations.values())animation.cancel();d.animations.clear();
+ try{if(d.list.hasPointerCapture(d.id))d.list.releasePointerCapture(d.id)}catch{}
+ if(!d.active)return;
+ const order=[...d.list.children].map(row=>+row.dataset.orderIndex);
+ const changed=order.some((j,k)=>j!==categorySlots(d.c)[k]);
+ if(commit&&changed&&reorderExercises(d.c,order))toast(d.c===2?'Habit order saved':'Exercise order saved');
+ const top=window.scrollY;render();window.scrollTo(0,top)
+}
+function reorderExerciseKey(ev,j){
+ if(!['ArrowUp','ArrowDown'].includes(ev.key)||page!=='cat')return;
+ ev.preventDefault();const slots=categorySlots(i),from=slots.indexOf(j),to=from+(ev.key==='ArrowUp'?-1:1);
+ if(from<0||to<0||to>=slots.length)return;
+ const order=slots.slice();[order[from],order[to]]=[order[to],order[from]];
+ if(reorderExercises(i,order)){const top=window.scrollY;render();window.scrollTo(0,top);$('grip'+slots[to])?.focus();toast(i===2?'Habit order saved':'Exercise order saved')}
+}
+function sortableList(rows){return '<div id="exerciseList" class="exerciseList" onpointermove="moveExerciseDrag(event)" onpointerup="finishExerciseDrag(event,true)" onpointercancel="finishExerciseDrag(event,false)" onlostpointercapture="finishExerciseDrag(event,false)">'+rows+'</div>'}
+function exerciseList(c){const slots=categorySlots(c);return sortableList(slots.map(j=>exerciseCard(data.ex[j],j,slots.length>1)).join(''))}
+function repSchemeMarkup(e,withLabel=false){
+ const scheme=e?.c===0&&typeof e.repScheme==='string'?e.repScheme.trim():'';
+ return scheme?'<small class="repScheme">'+(withLabel?'Rep scheme: ':'')+esc(scheme)+'</small>':'';
+}
+function reorderGrip(name,j){return '<button type="button" class="reorderGrip" id="grip'+j+'" aria-label="Reorder '+esc(name)+' (drag or use up and down arrow keys)" title="Drag to reorder" onpointerdown="beginExerciseDrag(event,'+j+')" onkeydown="reorderExerciseKey(event,'+j+')"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="5" r="1.7"/><circle cx="15" cy="5" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="19" r="1.7"/><circle cx="15" cy="19" r="1.7"/></svg></button>';}
+function exerciseCard(e,j,sortable=false){
+ const dates=keys(e.log),lastDate=dates.at(-1),value=lastDate?esc(resultLabel(e.log[lastDate],e.unit,e.c)):'No entry yet';
+ const info=lastDate?value+' · '+dateLabel(lastDate):value;
+ const grip=sortable?reorderGrip(e.name,j):'';
+ return '<section class="exerciseCard'+(e.off?' isPaused':'')+'" data-order-index="'+j+'">'+grip+'<button type="button" class="exerciseOpen" onclick="go(\'exercise\','+j+')"><b>'+esc(e.name)+'</b>'+exerciseLevelMarkup(e)+repSchemeMarkup(e)+'<small>'+info+'</small></button><button type="button" class="quickLog" aria-label="Log '+esc(e.name)+'" title="Log '+esc(e.name)+'" onclick="openQuickEntry('+j+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></section>'
+}
+function previousReference(e){
+ const previous=keys(e.log).filter(k=>k<date).at(-1);
+ return previous?'<div class="reference">Last result: <b>'+esc(resultLabel(e.log[previous],e.unit,e.c))+'</b> · '+dateLabel(previous)+'</div>':''
+}
+function deleteExercise(){
+const e=data.ex[i];if(!e)return
+if(!confirm(('Delete “'+e.name+'” and all its results? This cannot be undone.')))return
+data.ex.splice(i,1)
+if(!persist()){data.ex.splice(i,0,e);return}
+go('cat',e.c);toast('Exercise deleted')
+}
+function eraseEntry(){let e=data.ex[i];if(validDate()&&confirm('Delete this result for '+date+'?')){delete e.log[date];if(quickEntry)save('cat',e.c);else save('exercise',i)}}
+const lights=['#b8bacb','#5ce5a4','#ffdc56','#ff7184']
+const nutritionTable=[[2,1,2],[2,0,2],[3,2,3]]
+const nutritionDescriptions=['Neutral','On track','Room to adjust','Needs attention'];
+const nutritionQuality=['','Healthy','Mixed','Unhealthy'],nutritionAmount=['','Too little','Just right','Too much'];
+function nutritionComplete(b){return [1,2,3].includes(b?.food)&&[1,2,3].includes(b?.amount)}
+function nutritionLight(b){return nutritionComplete(b)?nutritionTable[b.food-1][b.amount-1]:null}
+function nutritionSummary(end=day()){
+ const entries=keys(data.body).filter(d=>d>=cutoff(7,end)&&d<=end).map(d=>data.body[d]).filter(nutritionComplete);
+ const count=entries.length;
+ if(count<3)return {count,light:null};
+ const mean=key=>entries.reduce((sum,b)=>sum+b[key],0)/count;
+ const quality=nutritionQuality[mean('food')<1.5?1:mean('food')>2.5?3:2];
+ const quantity=entries.some(b=>b.amount===1)&&entries.some(b=>b.amount===3)?'Variable':nutritionAmount[mean('amount')<1.5?1:mean('amount')>2.5?3:2];
+ // Green, neutral, yellow, red are ascending levels of concern. Score complete days individually.
+ const severity=[1,0,2,3],ratings=entries.map(b=>severity[nutritionLight(b)]).sort((a,b)=>a-b),light=[1,0,2,3][ratings[Math.floor(count/2)]];
+ return {count,quality,quantity,light};
+}
+function visibleBodyRecord(b){return (shown('body')&&(b.w!=null||b.fat!=null))||(shown('nutrition')&&(!!b.food||!!b.amount))}
+function visibleBodyHistory(){return Object.fromEntries(keys(data.body).filter(d=>visibleBodyRecord(data.body[d])).map(d=>[d,data.body[d]]))}
+function nutritionDot(b){const n=nutritionLight(b);return n===null?'':marker(n,nutritionDescriptions[n])}
+
+function marker(n,description,color=lights[n]){
+return '<span role="img" aria-label="'+esc(description)+'" title="'+esc(description)+'" style="color:'+color+';font-size:17px">●</span> '}
+const historyRange={};
+let bodyMetric='w';
+const rangeKey=p=>p==='exercise'?'exercise:'+i:p==='cat'||p==='habit'?(habitIndex?'habit:'+habitIndex:'habit'):p;
+function selectRange(p,r){historyRange[rangeKey(p)]=r;render()}
+function historyList(rows,count,unit='entry'){
+ if(!count)return '<small>No entries in this range.</small>';
+ return '<small class="historyCaption">'+count.toLocaleString('en-GB')+' '+(unit==='day'?(count===1?'day':'days'):(count===1?'entry':'entries'))+'</small><div class="historyList'+(count>5?' scrollable':'')+'" id="historyList" role="region" aria-label="History entries, newest first" '+(count>5?'tabindex="0"':'')+'>'+rows+'</div>';
+}
+function sizeHistory(){
+ const list=$('historyList');
+ if(!list||!list.children||list.children.length<=5||!list.getBoundingClientRect)return;
+ // Exactly five complete rows, including their real height if labels wrap on narrow phones.
+ const fifth=list.children[4];list.style.setProperty('--history-height',Math.ceil(fifth.getBoundingClientRect().bottom-list.getBoundingClientRect().top+list.scrollTop)+'px');
+}
+function selectBodyMetric(m){bodyMetric=m;render()}
+function cutoff(days,end=day()){const d=new Date(end+'T12:00:00');d.setDate(d.getDate()-days+1);return day(d)}
+function filteredDates(o,r,end=day()){const dates=keys(o).filter(k=>k<=end);return r==='all'?dates:dates.filter(k=>k>=cutoff(+r,end))}
+function rangeControls(p,r){
+ return '<div class="segmented" role="group" aria-label="History range">'+[['30','30 days'],['90','90 days'],['all','All time']].map(([value,label])=>'<button type="button" aria-pressed="'+(value===r)+'" onclick="selectRange(\''+p+'\',\''+value+'\')">'+label+'</button>').join('')+'</div>'
+}
+// Select 120 representative positions at most, always including latest and earliest.
+// The exact records are still available in the history list.
+function chartSamples(dates){if(dates.length<=120)return dates;return Array.from({length:120},(_,j)=>dates[Math.round(j*(dates.length-1)/119)])}
+function chartDomain(values,isFocus){
+ if(isFocus)return [0,100];
+ const lo=Math.min(...values),hi=Math.max(...values),mid=(hi+lo)/2;
+ const span=Math.max(hi-lo,Math.abs(mid)*.12,1),padding=span*.15;
+ const lower=Math.max(0,mid-span/2-padding),upper=mid+span/2+padding;
+ // Use rounded axis marks instead of distracting long decimals.
+ const half=(upper-lower)/2,base=10**Math.floor(Math.log10(half));
+ for(const mul of [1,2,2.5,5,10,20,25,50]){
+   const step=mul*base,center=Math.round(mid/step)*step,a=Math.max(0,center-step),b=center+step;
+   if(step>=half&&a<=lower+1e-9&&b>=upper-1e-9&&b>a)return [a,b]
+ }
+ return [lower,upper]
+}
+function graph(o,u,p){
+ const focus=p==='habit'||p==='cat',target=focus?'focusEntry':p==='exercise'?'entry':'bodyEntry',k=rangeKey(p),r=historyRange[k]||'30';
+ const dates=filteredDates(o,r),fullDates=keys(o),allRows=p==='body'?filteredDates(visibleBodyHistory(),r):dates;
+ const header='<h2>History</h2>'+(p==='body'?'<div class=segmented role=group aria-label="Body measurement">'+[['w','Weight'],['fat','Body fat']].map(([m,l])=>'<button type=button aria-pressed="'+(bodyMetric===m)+'" onclick="selectBodyMetric(\''+m+'\')">'+l+'</button>').join('')+'</div>':'');
+ if(!fullDates.length&&!allRows.length&&p!=='body')return header+'<small>No entries yet</small>';
+ const controls=rangeControls(p,r);
+ let chart='';
+ if(!dates.length)chart='<section class="chartCard"><small>'+(fullDates.length?'No measurements in this range.':'No measurements yet.')+'</small></section>';
+ else {
+   const timed=p==='exercise'&&durationMode(u,data.ex[i]?.c),unitLabel=timed?'min:sec':u,raw=k=>focus?Math.min(100,Math.max(0,o[k]*50/currentHabit().days)):+o[k],values=dates.map(raw);
+   const fmt=v=>focus?displayPercent(v)+'%':timed?formatDuration(v):v.toLocaleString('en-GB',{maximumFractionDigits:2});
+   const [lo,hi]=chartDomain(values,focus),sample=chartSamples(dates),first=dates[0],lastDate=dates.at(-1);
+   const left=48,right=308,top=16,bottom=124,start=Date.parse(first),end=Date.parse(lastDate);
+   const x=d=>start===end?(left+right)/2:left+(right-left)*(Date.parse(d)-start)/(end-start);
+   const y=v=>bottom-(bottom-top)*(v-lo)/(hi-lo);
+   const axis=([lo,(lo+hi)/2,hi]).map(v=>'<line class="gridline" x1="'+left+'" y1="'+y(v)+'" x2="'+right+'" y2="'+y(v)+'"/><text class="axis" x="'+(left-6)+'" y="'+(y(v)+3)+'" text-anchor="end">'+fmt(v)+'</text>').join('');
+   const labelDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',...(first.slice(0,4)!==lastDate.slice(0,4)?{year:'2-digit'}:{})});
+   const labelDates=first===lastDate?[first]:[first,lastDate];
+   const color=d=>p==='body'&&shown('nutrition')&&bodyMetric==='w'?(lights[nutritionLight(data.body[d])]||'var(--c)'):'var(--c)';
+   let svg='<svg viewBox="0 0 320 158" role="group" aria-label="'+esc(unitLabel)+' history">'+axis;
+   if(sample.length>1)svg+='<polyline points="'+sample.map(d=>x(d)+','+y(raw(d))).join(' ')+'" stroke="var(--c)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+   svg+=sample.map(d=>'<a tabindex="0" role="button" aria-label="'+esc(dateLabel(d)+' · '+fmt(raw(d))+(focus?'':' '+unitLabel))+'" onclick="go(\''+target+'\',i,\''+d+'\')" onkeydown="if(event.key===\'Enter\')this.dispatchEvent(new MouseEvent(\'click\'))"><title>'+esc(dateLabel(d)+' · '+fmt(raw(d)))+'</title><circle cx="'+x(d)+'" cy="'+y(raw(d))+'" r="'+(d===lastDate?4:sample.length<=20?3:2)+'" fill="'+color(d)+'"/><circle cx="'+x(d)+'" cy="'+y(raw(d))+'" r="9" fill="transparent"/></a>').join('');
+   svg+=labelDates.map((d,j)=>'<text class="axis" x="'+x(d)+'" y="146" text-anchor="'+(labelDates.length===1?'middle':j===0?'start':'end')+'">'+labelDate(d)+'</text>').join('')+'</svg>';
+   chart='<section class="chartCard"><div class="row"><small>'+esc(focus?'Progress to Level 4':unitLabel)+'</small><small>Latest · '+esc(fmt(raw(lastDate))+(focus||timed?'':' '+unitLabel))+'</small></div><div class="plot">'+svg+'</div>'+(sample.length<dates.length?'<small>Chart condensed · full results below</small>':'')+'</section>';
+ }
+ if(p==='body')return header+controls+chart+bodyRows(allRows);
+ const rows=allRows.slice().reverse().map(d=>btn('<span class=row><span>'+dateLabel(d)+'</span><b>'+(focus?percent(o[d])+'%':esc(resultLabel(o[d],u,data.ex[i]?.c)))+' ›</b></span>'+(focus?'<small>'+focusAnswerLabel(d)+'</small>':''),"go('"+target+"',i,'"+d+"')",'line')).join('');
+ return header+controls+chart+historyList(rows,allRows.length,focus?'day':'entry')
+}
+function nutritionKey(){
+ const cols=nutritionAmount.slice(1),rows=nutritionQuality.slice(1);
+ return '<details><summary>Nutrition colors</summary><small>Dots reflect your daily answers, not your weight.</small><table class="nutritionTable"><thead><tr><th></th>'+cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+nutritionTable.map((row,j)=>'<tr><th scope="row">'+rows[j]+'</th>'+row.map(n=>'<td>'+marker(n,nutritionDescriptions[n])+'</td>').join('')+'</tr>').join('')+'</tbody></table><small>'+[1,0,2,3].map(n=>marker(n,nutritionDescriptions[n])+nutritionDescriptions[n]).join(' · ')+'</small><small>Only days with both answers count. The trend uses the middle daily color rating from the last 7 days (the more cautious of the two middle ratings for an even number of days). If you reported both too little and too much, the amount is Variable rather than Just right. At least 3 complete days are needed.</small><small>This is a personal check-in, not a medical assessment or calorie calculation.</small></details>'
+}
+function helpCenter(){
+ const topic=(title,body)=>'<details><summary>'+title+'</summary>'+body+'</details>';
+ return '<details id="helpMenu" class="helpMenu"><summary>Help Center</summary>'+
+ topic('Levels & circles','<small>Set four increasing or decreasing targets for each Strength or Cardio exercise. The latest result determines its level (1–4), with progress between targets interpolated continuously. The category level is the equal-weight average of active exercises with results; paused and unmeasured exercises do not count.</small><small>Use the Edit button next to an exercise name to change its settings. Changes save automatically after creation. Drag the grip in Strength or Cardio to change the order. The optional Rep scheme is a free-text training note and does not change the level or Gains.</small><small>The ring shows progress to the next level. Level 2.33 means Level 2/4 with a 33% filled ring. Level 4 stays fully filled.</small>')+
+ topic('How Gains work','<small>From 4 results per exercise, compare the average of the latest 2 with the previous 2. From 6 results, compare the latest 3 with the previous 3. Active exercises with enough results count equally on their individual level scale. New exercises without sufficient history do not affect the trend.</small><small>Making Gains = improvement; Losing Gains = decline; Maintaining Gains = no net change. Building History means there are not yet enough results for a comparison. The circle still uses the latest result for each exercise.</small>')+
+ topic('Cardio time','<small>Use the unit “minutes” or “min” in a Cardio exercise to enter minutes and seconds separately. A time of 56 minutes and 30 seconds appears as 56:30. Lower times can be better when the four targets are decreasing.</small>')+
+ topic('How Focus works','<small>Use Add habit for each routine. Each habit has its own goal duration, frequency, history and level. The Focus circle is the equal-weight average of active habits. Pause and exclude a habit to stop its daily prompts and progress until resumed. Open its card to edit or log a result. Check in daily with Yes or No. At 7 times a week, Yes earns one day; No or a missed check-in costs half a day.</small><small>For a lower frequency, any days from Monday to Sunday count. Meeting your weekly target earns the same progress, whether you aim for once or seven times a week. Free days do not reduce progress. A shortfall is assessed only after the week ends; missing progress costs half its day-equivalent. The weekly counter always shows your chosen target (e.g. 0/7). Short starting weeks and paused days have proportionally reduced requirements for scoring, so a shorter first week is not penalized. Frequency changes apply from today onward, without recalculating earlier dates.</small><small>Consistency beats intensity. Extra sessions don\'t carry over to the next week.</small><small>Hidden Focus days are paused. Deleting a habit clears only that habit’s history, after confirmation. Deleting the last habit returns to the default daily check-in. The dashboard asks one pending habit at a time; the Next control skips without answering. Tap a day in History to correct its Yes/No check-in. History shows elapsed days, including days without a check-in. Ring: next level · percentage: progress towards your Focus goal (Level 4).</small>')+
+ topic('Body trends','<small>Weight trend compares the latest 7-day average to the previous 7-day average. At least two measurements in each period are needed. Weight and Body fat have separate charts.</small>')+
+ nutritionKey()+
+ '</details>'
+}
+function nutritionTrend(){
+ const {count,light,quality,quantity}=nutritionSummary();
+ const head='<span class=compactLine><b>Nutrition Trend '+(light===null?'':marker(light,nutritionDescriptions[light]))+'</b><small>'+count+'/7 days logged</small></span>';
+ if(light===null)return '<span class=hint>'+head+'<small>'+(count===0?'Log your first day':'More data needed · at least 3 days')+'</small></span>';
+ return '<span class=hint>'+head+'<span class=nutritionGrid><span><small>How did you eat?</small><strong>'+quality+'</strong></span><span><small>How much did you eat?</small><strong>'+quantity+'</strong></span></span></span>'
+}
+function bodyRows(selected=keys(data.body)){
+const dates=selected.filter(d=>visibleBodyRecord(data.body[d])).slice().reverse()
+if(!dates.length)return '<small>'+(keys(visibleBodyHistory()).length?'No entries in this range.':'No entries yet')+'</small>'
+const rows=dates.map(d=>{
+const b=data.body[d],parts=[]
+if(shown('body')&&b.w!=null)parts.push(esc(b.w)+' kg')
+if(shown('body')&&b.fat!=null)parts.push(esc(b.fat)+' % '+'body fat')
+const food=[null,'Healthy','Mixed','Unhealthy'][b.food]
+const amount=[null,'Too little','Just right','Too much'][b.amount]
+if(shown('nutrition')&&(food||amount))parts.push([food,amount].filter(Boolean).join(' · '))
+return btn('<span class=row><b>'+(shown('nutrition')?nutritionDot(b):'')+dateLabel(d)+'</b> ›</span><small>'+parts.join(' · ')+'</small>',"go('bodyEntry',0,'"+d+"')",'line')
+}).join('');return historyList(rows,dates.length)}
+function eraseBody(){
+if(!validDate()||!(date in data.body))return;
+const old=data.body[date],label=bodyName();
+if(!confirm('Delete the '+label+' entry for '+date+'? Other days and hidden sections will stay unchanged.'))return;
+const next={...old};
+if(shown('body')){next.w=null;next.fat=null}
+if(shown('nutrition')){next.food=0;next.amount=0}
+if(next.w!=null||next.fat!=null||next.food||next.amount)data.body[date]=next;else delete data.body[date];
+if(!persist()){data.body[date]=old;return}
+go('body');toast('Entry deleted')}
+function metric(m){return Object.fromEntries(keys(data.body).filter(d=>data.body[d][m]!=null).map(d=>[d,data.body[d][m]]))}
+function weightAverages(end=day()){
+ const m=metric('w'),current=[],previous=[],from=cutoff(7,end),previousFrom=cutoff(14,end);
+ for(const d of keys(m)){if(d>end||d<previousFrom)continue;(d>=from?current:previous).push(+m[d])}
+ const avg=a=>a.length?a.reduce((sum,n)=>sum+n,0)/a.length:null;
+ return {current:avg(current),previous:avg(previous),currentCount:current.length,previousCount:previous.length}
+}
+function overview(){
+ const a=weightAverages();
+ let weight='';
+ if(shown('body')&&a.currentCount){
+   const avg=a.current.toFixed(1)+' kg';
+   let text='More data needed';
+   if(a.currentCount>=2&&a.previousCount>=2){
+     const delta=Math.round((a.current-a.previous)*10)/10;
+     text=delta>0?'↑ Gaining · +'+delta.toFixed(1)+' kg':delta<0?'↓ Losing · '+delta.toFixed(1)+' kg':'→ Maintaining';
+   }
+   weight='<span class=hint><span class=compactLine><b>Weight trend</b><span>'+esc(text)+'</span></span><span class=compactLine><small style="margin-left:0">7-day avg · '+esc(avg)+'</small>'+(a.currentCount<2||a.previousCount<2?'':'<small>vs previous 7 days</small>')+'</span></span>';
+ }
+ return weight+(shown('nutrition')?nutritionTrend():'')
+}
+function measurement(id,label,unit){
+const entries=metric(id),key=keys(entries).at(-1)
+const stamp=key?new Date(key+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'No measurement'
+return '<span>'+label+'<br><b>'+(key?esc(entries[key])+' '+unit:'—')+'</b><small>'+stamp+'</small></span>'}
+function persist(){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{alert('Could not save. Storage full.');return false}}
+function removePic(){if(confirm('Delete this photo?')){data.pic='';persist();render()}}
+function readExerciseDraft(old){
+ const unit=val('unit'),category=old?.c??newC,name=val('exname');
+ const a=[0,1,2,3].map(j=>measurementValue('a'+j,unit,category,old?.a[j])),direction=Math.sign(a[3]-a[0]);
+ if(!name||!unit||!a.every((v,j)=>Number.isFinite(v)&&v>=0&&(!j||(v-a[j-1])*direction>0)))return null;
+ const draft={...old,name,unit,a,off:!!$('off').checked,c:category,log:old?.log||{}};
+ if(category===0){
+  const scheme=val('repScheme').slice(0,160);
+  if(scheme)draft.repScheme=scheme;else delete draft.repScheme;
+ }
+ return draft
+}
+function editStatus(message,unsaved=false){
+ const el=$('editSaveStatus');if(el){el.textContent=message;el.className='editSaveStatus'+(unsaved?' unsaved':'')}
+}
+function autoSaveExercise(){
+ const old=data.ex[i];if(page!=='edit'||!old)return false;
+ const next=readExerciseDraft(old);
+ if(!next){editDirty=true;editStatus('Not saved · enter a name, unit and four increasing or decreasing targets.',true);return false}
+ if(JSON.stringify(old)===JSON.stringify(next)){editDirty=false;editStatus('Saves automatically.');return true}
+ data.ex[i]=next;
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{data.ex[i]=old;editDirty=true;editStatus('Not saved · device storage unavailable.',true);return false}
+ editDirty=false;editStatus('Saved automatically.');return true
+}
+function readHabitDraft(){
+ const raw=val('days'),d=+raw,frequency=val('focusFrequency'),freq=frequency===''?focusFrequency():+frequency+1;
+ if(!raw||!Number.isInteger(d)||d<1||d>36500||!validFrequency(freq))return null;
+ return {days:d,task:val('focusTask').slice(0,120),freq,off:!!$('habitOff')?.checked}
+}
+function commitHabitDraft(draft,h=currentHabit()){
+ const previous=copyHabit(h);h.days=draft.days;h.focusTask=draft.task;if(draft.freq!==focusFrequency(day(),h))setFocusFrequency(draft.freq,h);
+ if(!!h.focusOff!==draft.off){if(draft.off)h.focusOff=true;else delete h.focusOff;updateHabitPause(h,!!data.hideFocus||draft.off)}
+ try{localStorage.setItem(key,JSON.stringify(data));return true}catch{for(const k of habitFields){if(previous[k]===undefined)delete h[k];else h[k]=previous[k]}return false}
+}
+function autoSaveHabit(){
+ if(page!=='habitEdit')return false;
+ const draft=readHabitDraft(),h=currentHabit();
+ if(!draft||(!draft.task&&allHabits().length>1)){editDirty=true;editStatus('Not saved · enter a name and a valid duration.',true);return false}
+ if(draft.days===h.days&&draft.task===focusTask(h)&&draft.freq===focusFrequency(day(),h)&&draft.off===!!h.focusOff){editDirty=false;editStatus('Saves automatically.');return true}
+ if(!commitHabitDraft(draft,h)){editDirty=true;editStatus('Not saved · device storage unavailable.',true);return false}
+ editDirty=false;editStatus('Saved automatically.');return true
+}
+$('app').oninput=ev=>{
+ const id=ev.target.id;
+ if(page==='edit'){
+  if(id==='unit')updateGoalFields();
+  if(data.ex[i]&&(/^(exname|unit|off|repScheme|a[0-3](Min|Sec)?)$/.test(id)))autoSaveExercise();
+ }else if(page==='habitEdit'&&id==='days'){editDirty=true;editStatus('Saves automatically.')}else if(page==='habitEdit'&&id==='focusTask'){autoSaveHabit()}else if(id==='name'){data.name=val('name');persist()}
+}
+$('app').onchange=async ev=>{
+let el=ev.target,id=el.id
+if(page==='edit'&&data.ex[i]&&/^(exname|unit|off|repScheme|a[0-3](Min|Sec)?)$/.test(id)){autoSaveExercise();return}
+if(page==='habitEdit'&&/^(days|focusTask|focusFrequency|habitOff)$/.test(id)){autoSaveHabit();return}
+if(id==='mood'){data.status=+el.value;data.moodVersion=2;persist();return}
+if(page!=='profile')return
+if(el.dataset?.visibility||id==='showFocus'){visibilityOpen=true;setVisible(el.dataset?.visibility||'focus',el.checked);render();return}
+if(id==='pic'&&el.files[0]){
+try{let img=await createImageBitmap(el.files[0]),cv=document.createElement('canvas'),s=Math.min(img.width,img.height);cv.width=cv.height=180;cv.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,180,180);data.pic=cv.toDataURL('image/jpeg')}catch{return alert('Cannot read image')}
+}else return
+persist();if(page==='profile')render()}
+function titleLine(title,aside=''){return '<div class="titleLine"><h2>'+title+'</h2>'+aside+'</div>'}
+function render(){
+$('app').className=page==='home'?'home':''
+let h='',e=data.ex[i],c=page==='cat'?i:['focusEntry','habit','habitEdit','habitNew'].includes(page)?2:['exercise','entry','edit'].includes(page)?e?.c??newC:3,b=data.body[date]||{},weight='Weight',fat='Body fat',bodyLabel=bodyName(),name=data.name||'Cool Dude'
+data.lang='en';document.documentElement.lang='en';$('app').style.setProperty('--c',colors[c])
+if(page==='home'){
+ const fitness=[0,1,2].filter(j=>shown(['strength','cardio','focus'][j]));
+ h='<div class="profile row"><div class=who>'+btn('<b>'+esc(name)+'</b> '+glyph('chevron'),"go('profile')",'profileName')+(shown('mood')?sel('mood','Mood',statusList(),moodSelection()):'')+'</div>'+(shown('photo')?btn(data.pic?'<img class=avatar alt="" src="'+esc(data.pic)+'">':'<span class=avatar>'+esc(name.slice(0,1).toUpperCase())+'</span>',"go('profile')",'photo').replace('<button','<button aria-label="Settings"'):'')+'</div>';
+ if(fitness.length)h+='<h2>Fitness</h2>'+fitness.map(card).join('');
+ if(shown('body')||shown('nutrition'))h+='<h2>'+bodyLabel+'</h2>'+btn((shown('body')?'<span class="row stats">'+measurement('w',weight,'kg')+measurement('fat',fat,'%')+'</span>':'')+overview(),"go('body')",'card'+(shown('body')?'':' nutritionOnly'));
+ if(buckBaseURL()&&shown('buck')&&!buckTempHidden)h+=buckCard();
+
+}else if(page==='profile'){
+ h=back()+titleLine('Profile & settings','<small>Saves automatically.</small>')+field('name','Name',name)+fileField('pic','Avatar',data.pic?'Change photo':'Choose photo','image/*')+(data.pic?btn('Remove photo','removePic()','danger'):'')+visibilitySettings()+helpCenter()+'<section>Data stored on this device only.<small class="backupHint">Download a backup regularly to protect your progress if you clear your browser data or switch devices.</small>'+btn('<span>Download backup</span>'+glyph('download'),'backup()','control fileAction')+fileField('restore','Restore backup','Choose backup','.json','onchange="restore(this)"')+'</section>'
+}else if(page==='cat'&&i<2){
+h=back()+card(i)+exerciseList(i)+btn('+ Add exercise',"newC=i;go('edit',-1)",'primary')
+}else if(page==='edit'){
+h=(e?btn('‹ '+esc(e.name),"go('exercise',i)",'back'):back('cat',c))+titleLine(e?'Edit exercise':'New exercise',e?'<small id="editSaveStatus" class="editSaveStatus" role="status">Saves automatically.</small>':'')+field('exname','Exercise',e?.name,'text','placeholder="'+(c===0?'e.g. Bench Press':'e.g. 5 km Run')+'"')+(c===0?field('repScheme','Rep scheme (optional)',e?.repScheme,'text','maxlength="160" placeholder="e.g. 3 × 12"'):'')+field('unit','Unit',e?.unit,'text','placeholder="'+(c===0?'e.g. kg or reps':'e.g. minutes or km')+'"')+'<small>Level 1 is your starting point, Level 4 your personal goal. Values can increase or decrease.</small>'+'<div id=goalFields>'+goalFields(e?.unit,c,e?.a)+'</div>'+'<label><input id=off type=checkbox '+(e?.off?'checked':'')+'> '+'Pause and exclude from average'+'</label>'+(e?'':ok())
+}else if(page==='exercise'){
+h=back('cat',c)+'<div class="exerciseHeader"><h2>'+esc(e.name)+'</h2>'+btn('Edit',"go('edit',i)",'editLink').replace('<button','<button aria-label="Edit exercise"')+'</div>'+ '<div class=exerciseDetailMeta>'+exerciseLevelMarkup(e)+'</div>'+repSchemeMarkup(e,true)+'<small>'+(durationMode(e.unit,e.c)?e.a.map(formatDuration).join(' / ')+' min':e.a.join(' / ')+' '+esc(e.unit))+'</small>'+btn('+ Add entry',"go('entry',i)",'primary')+graph(e.log,e.unit,'exercise')+btn('Delete exercise','deleteExercise()','danger end')
+}else if(page==='entry'){
+h=(quickEntry?btn('‹ '+names()[c],"go('cat',"+c+")",'back')+titleLine(esc(e.name),'<small>'+(date in e.log?'Edit entry':'New entry')+'</small>'):btn('‹ '+esc(e.name),"go('exercise',i)",'back')+'<h2>'+(date in e.log?'Edit entry':'New entry')+'</h2>')+repSchemeMarkup(e,true)+'<section>'+picker('entry')+previousReference(e)+measurementField('value',durationMode(e.unit,e.c)?'Time (min:sec)':esc(e.unit),e.log[date],e.unit,e.c,last(e.log)??e.a[0])+ok()+'</section>'+(date in e.log?btn('Delete entry','eraseEntry()','danger end'):'')
+ }else if(page==='focusEntry'){
+ const habit=currentHabit(),title=date in habit.f?'Edit entry':'New entry',backPage=focusEntryReturn();
+ h=(quickFocusEntry?back('cat',2)+titleLine(esc(habitName()),'<small>'+title+'</small>'):btn('‹ '+esc(habitName()),"go('habit',2)",'back')+'<h2>'+title+'</h2>')+'<section>'+picker('focusEntry',habit.focusNewStart?habit.start:'2000-01-01')+(date===day()?focusTaskMarkup():'')+answers()+'</section>'+(date in habit.f?btn('Delete entry','eraseFocus()','danger end'):date<day()?'<small>'+(focusPausedOn(date)?'Focus was paused on this day.':focusFrequency(date)===7?'No check-in. Counts as No.':'No check-in. Weekly targets are assessed at the end of the week.')+'</small>':'')
+}else if(page==='habitEdit'||page==='habitNew'){
+ const adding=page==='habitNew',extra=adding&&(!!focusTask(data)||allHabits().length>1),habit=extra?{days:365,f:{},start:day()}:currentHabit();
+ h=(adding?back('cat',2)+titleLine('New habit'):btn('‹ '+esc(habitName()),"go('habit',2)",'back')+titleLine('Edit habit','<small id="editSaveStatus" class="editSaveStatus" role="status">Saves automatically.</small>'))+field('focusTask',adding||allHabits().length>1?'Habit':'Habit (optional)',adding?'':focusTask(),'text','maxlength="120" placeholder="e.g. Read for 20 minutes"')+field('days','Goal duration (days)',habit.days,'number','inputmode="numeric" min="1" max="36500" step="1"')+sel('focusFrequency','Frequency',['1 time per week',...Array.from({length:6},(_,j)=>(j+2)+' times per week')],focusFrequency(day(),habit)-1)+'<label><input id=habitOff type=checkbox '+(habit.focusOff?'checked':'')+'> Pause and exclude from average</label>'+(adding?(!extra&&keys(data.f).length?'<small>Existing Focus check-ins will stay.</small>':'')+ok():'')
+}else if(page==='habit'){
+ h=back('cat',2)+'<div class="exerciseHeader"><h2>'+esc(habitName())+'</h2>'+btn('Edit',"go('habitEdit',2)",'editLink').replace('<button','<button aria-label="Edit habit"')+'</div><div class="exerciseDetailMeta">'+levelMeta(habitLevel(),!!currentHabit().focusOff)+'</div><small>'+habitSummary()+'</small><small>'+percent(points())+'% of goal</small>'+btn('+ Add entry',"go('focusEntry',2)",'primary')+graph(focusTimeline(),'%','habit')+(hasCustomHabit()?btn('Delete habit','deleteHabit()','danger end'):'')
+}else if(page==='cat'){
+ h=back()+card(2)+'<p class=focusPurpose>Build a habit. Stay consistent. Prove to yourself that you can stick with it.</p>'+habitList()+btn('+ Add habit',"go('habitNew',2)",'primary')
+}else if(page==='body'){
+ h=back()+'<h2>'+bodyLabel+'</h2>'+btn('+ Add entry',"go('bodyEntry')",'primary');
+ if(shown('body'))h+=graph(metric(bodyMetric),bodyMetric==='w'?'kg':'%','body');
+ else if(shown('nutrition')){const r=historyRange.body||'30';h+=nutritionTrend()+'<h2>History</h2>'+rangeControls('body',r)+bodyRows(filteredDates(visibleBodyHistory(),r))}
+}else if(page==='bodyEntry'){
+ h=btn('‹ '+bodyLabel,"go('body')",'back')+'<h2>'+(date in visibleBodyHistory()?'Edit entry':'New entry')+'</h2><section>'+picker('bodyEntry')+(shown('body')?num('w',weight+' (kg)',b.w,82.4)+num('fat',fat+' (%)',b.fat,18.5):'')+(shown('nutrition')?sel('food','How did you eat?',['—',...nutritionQuality.slice(1)],b.food)+sel('amount','How much did you eat?',['—',...nutritionAmount.slice(1)],b.amount):'')+ok()+'</section>'+(date in visibleBodyHistory()?btn('Delete entry','eraseBody()','danger end'):'')}
+$('app').innerHTML=h;let plot=$('plot');if(plot)plot.scrollLeft=plot.scrollWidth;sizeHistory()}
+let newC=0
+function validDate(){const el=$('date');return el.value===date&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=day()&&(!el.dataset.min||date>=el.dataset.min)}
+// Rotate through the full set before repeating. The index is separate from fitness history.
+const focusQuips=[
+ "You can fool the app. Good luck with the mirror.",
+ "Go fool yourself.",
+ "Your alibi is “trust me, bro”?",
+ "Don't lie to the AI. It might develop trust issues.",
+ "Doomscrolling is not a concentration exercise.",
+ "You vs. your attention span. Place your bets.",
+ "The only witness is also the prime suspect.",
+ "A five-minute break isn't focus training.",
+ "You actually finished the task? Plot twist.",
+ "Wait, was that a notification?",
+ "Procrastination: Level 4 unlocked.",
+ "Thinking about it doesn't count as doing it.",
+ "No witnesses. No excuses.",
+ "You're the judge, the jury and the one lying.",
+ "Watching someone play chess counts. If you're the opponent.",
+ "Be honest. The pixels are judging you.",
+ "That's a bold claim for someone with 37 open tabs.",
+ "Your attention span has left the chat.",
+ "Less talking, more locking in."
+];
+let quipIndex=null;
+const quipKey='fitness-focus-quip-v2';
+const previousQuipIndexes=[0,1,2,3,4,7,8,9,10,14,15,16,17,21,22,24,25,28,29];
+function advanceQuip(){
+ let lastIndex=quipIndex;
+ if(lastIndex===null){
+  try{
+   const saved=localStorage.getItem(quipKey);
+   if(saved!==null&&/^\d+$/.test(saved)&&+saved<focusQuips.length)lastIndex=+saved;
+   else{
+    const legacy=localStorage.getItem('fitness-focus-quip-v1');
+    const mapped=legacy!==null&&/^\d+$/.test(legacy)?previousQuipIndexes.indexOf(+legacy):-1;
+    if(mapped>=0)lastIndex=mapped;
+   }
+  }catch{}
+ }
+ quipIndex=lastIndex===null?Math.floor(Math.random()*focusQuips.length):(lastIndex+1)%focusQuips.length;
+ try{localStorage.setItem(quipKey,String(quipIndex))}catch{}
+ return focusQuips[quipIndex]
+}
+function quip(){return quipIndex===null?advanceQuip():focusQuips[quipIndex]}
+function onAppVisibility(){
+ if(document.hidden){if(dragState)finishExerciseDrag({pointerId:dragState.id},false);return;}
+ if(page==='home'&&buckTempHidden&&shown('buck')){buckTempHidden=false;render()}
+ if(page==='home'&&shown('focus')&&date===day()&&pendingHabits().length){
+  const quote=$('focusQuip');
+  if(quote)quote.textContent=advanceQuip();
+ }
+ check()
+}
+function deleteHabit(){
+ if(page!=='habit'||!hasCustomHabit())return false;
+ const hs=allHabits(),isLast=hs.length===1;
+ if(!confirm('Delete this habit and its Focus history? '+(isLast?'Focus will reset to a daily check-in with a 365-day goal. ':'Other habits stay unchanged. ')+'Strength, Cardio, Body and Nutrition stay unchanged. This cannot be undone.'))return false;
+ const next=isLast?[{start:day(),days:365,f:{},...(data.hideFocus?{focusPauses:[{from:day()}]}:{})}]:hs.filter((_,j)=>j!==habitIndex);
+ if(!replaceHabits(next))return false;
+ for(const k of Object.keys(historyRange))if(k==='habit'||k.startsWith('habit:'))delete historyRange[k];
+ habitIndex=0;homeHabitIndex=0;go('cat',2);toast('Habit deleted');return true
+}
+function eraseFocus(){
+ const h=currentHabit();if(!validDate()||!(date in h.f))return
+ if(!confirm('Delete the answer for '+date+'? '+(date<day()&&!focusPausedOn(date)?'A missed check-in counts towards the habit’s weekly target.':'')))return
+ let previous=h.f[date];delete h.f[date];if(!persist()){h.f[date]=previous;return}
+ go(focusEntryReturn(),2);toast('Entry deleted')
+}
+function answers(){const h=currentHabit();return '<div class="row focusAnswers" role="group" aria-label="Habit check-in">'+[true,false].map(x=>btn(x?'Yes':'No','focusDay('+x+')',x?'primary':'no').replace('<button','<button aria-pressed="'+(h.f[date]===x)+'"')).join('')+'</div>'}
+function focusDay(x,j=nextHomeHabit()){
+ if(data.hideFocus)return;
+ if(page==='home'){
+  const h=allHabits()[j];date=day();if(!h||h.focusOff||h.f[date]!=null)return;
+  const old=level(2);h.f[date]=x;if(!persist()){delete h.f[date];return}
+  homeHabitIndex=pendingHabits().find(k=>k>j)??pendingHabits()[0]??0;
+  changeHabitCard();
+  animateSavedStat(2,old);return
+ }
+ if(page!=='focusEntry'||!validDate())return
+ const h=currentHabit(),old=h.f[date],oldLevel=level(2);h.f[date]=x;if(!persist()){if(old===undefined)delete h.f[date];else h.f[date]=old;return}
+ go(focusEntryReturn(),2);animateSavedStat(2,oldLevel)
+}
+async function submitForm(){
+let err=()=>alert('Check your entries and date.'),e=data.ex[i]
+
+if(page==='edit'){
+ if(e){if(autoSaveExercise())go('exercise',i);return}
+ const draft=readExerciseDraft();if(!draft)return err();
+ i=data.ex.length;data.ex.push(draft);
+ if(!persist()){data.ex.pop();i=-1;return}
+ go('exercise',i);toast('Saved')
+}
+else if(page==='entry'){const value=measurementValue('value',e.unit,e.c,e.log[date]);if(!validDate()||!Number.isFinite(value)||value<0)return err();let old=level(e.c);e.log[date]=value;e.updated=Date.now();if(quickEntry)save('cat',e.c,e.c,old);else save('exercise',i,e.c,old)}
+else if(page==='habitNew'){
+ const draft=readHabitDraft();if(!draft||!draft.task)return alert('Enter a habit name and a valid goal duration.');
+ if(focusTask(data)||allHabits().length>1){
+  const h={start:day(),days:draft.days,f:{},focusTask:draft.task,focusNewStart:true,...(draft.off?{focusOff:true}:{})};
+  if(draft.freq!==7)setFocusFrequency(draft.freq,h);
+  if(data.hideFocus||draft.off)updateHabitPause(h,true);
+  const hs=allHabits();if(!replaceHabits([...hs,h]))return;
+  habitIndex=hs.length;
+ }else{habitIndex=0;if(!commitHabitDraft(draft,data))return alert('Not saved · device storage unavailable.')}
+ go('habit',2);toast('Saved')
+}
+else if(page==='habitEdit'){if(autoSaveHabit())go('habit',2);else return err()}
+else if(page==='bodyEntry'){
+ const old=data.body[date]||{},next={...old};
+ if(shown('body')){
+   if(val('w')&&+val('w')<=0||+val('fat')<0||+val('fat')>100)return err();
+   next.w=val('w')?+val('w'):null;next.fat=val('fat')?+val('fat'):null;
+ }
+ if(shown('nutrition')){next.food=+val('food');next.amount=+val('amount')}
+ if(!validDate())return err();
+ if(!visibleBodyRecord(next))return alert('Enter a measurement or answer a nutrition question.');
+ data.body[date]=next;save('body')
+}}
+function backup(){let a=document.createElement('a');a.download='Fitness-'+day()+'.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click()}
+// Validate the full backup before replacing any local data.
+function validBackup(x){
+ const object=o=>o!==null&&typeof o==='object'&&!Array.isArray(o);
+ const isDate=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d>='1900-01-01'&&d<='9999-12-31'&&Number.isFinite(Date.parse(d+'T12:00:00Z'))&&new Date(d+'T12:00:00Z').toISOString().slice(0,10)===d;
+ const mapOf=(o,test)=>object(o)&&Object.entries(o).every(([d,v])=>isDate(d)&&test(v));
+ const measurement=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+ const optional=(v,test)=>v==null||test(v);
+ const category=v=>Number.isInteger(v)&&v>=0&&v<=3;
+ const exercise=e=>object(e)&&[0,1].includes(e.c)&&typeof e.name==='string'&&e.name.trim()!==''&&typeof e.unit==='string'&&e.unit.trim()!==''&&Array.isArray(e.a)&&e.a.length===4&&e.a.every((v,j)=>measurement(v)&&(!j||(v-e.a[j-1])*Math.sign(e.a[3]-e.a[0])>0))&&mapOf(e.log,measurement)&&optional(e.repScheme,v=>typeof v==='string'&&v.length<=160);
+ const habit=h=>object(h)&&Number.isInteger(h.days)&&h.days>=1&&h.days<=36500&&isDate(h.start)&&h.start>='2000-01-01'&&mapOf(h.f,v=>typeof v==='boolean')&&optional(h.focusTask,v=>typeof v==='string'&&v.length<=120)&&optional(h.focusOff,v=>typeof v==='boolean')&&optional(h.focusNewStart,v=>typeof v==='boolean')&&(!h.focusNewStart||keys(h.f).every(d=>d>=h.start))&&optional(h.focusFrequencyHistory,q=>mapOf(q,validFrequency))&&optional(h.focusPauses,p=>Array.isArray(p)&&p.every(q=>object(q)&&isDate(q.from)&&optional(q.to,d=>isDate(d)&&d>=q.from)));
+ const body=b=>object(b)&&optional(b.w,v=>measurement(v)&&v>0)&&optional(b.fat,v=>measurement(v)&&v<=100)&&optional(b.food,category)&&optional(b.amount,category);
+ return object(x)&&optional(x.hideBuckDev,v=>typeof v==='boolean')&&optional(x.name,v=>typeof v==='string')&&(!x.pic||typeof x.pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.pic))&&Number.isInteger(x.days)&&x.days>=1&&x.days<=36500&&isDate(x.start)&&x.start>='2000-01-01'&&Array.isArray(x.ex)&&x.ex.every(exercise)&&mapOf(x.f,v=>typeof v==='boolean')&&mapOf(x.body,body)&&habit(x)&&optional(x.habits,hs=>Array.isArray(hs)&&hs.every(h=>habit(h)&&!!h.focusTask?.trim()));
+}
+async function restore(el){
+ let x;
+ try{if(!el.files?.[0])return;x=JSON.parse(await el.files[0].text());if(!validBackup(x))throw Error()}catch{alert('Invalid backup. Your existing data has not changed.');return}
+ if(!confirm('Replace local data?'))return;
+ try{localStorage.setItem(key+'-previous',JSON.stringify(data));localStorage.setItem(key,JSON.stringify(x))}catch{alert('Could not restore. Your existing data has not changed.');return}
+ data=x;habitIndex=0;homeHabitIndex=0;for(const k of Object.keys(historyRange))delete historyRange[k];go('home');toast('Backup restored');
+}
+let reminded=''
+function check(){if(page!=='home'||document.hidden)return;if(date!==day())return go('home')}
+render();check();setInterval(check,5000);document.addEventListener('visibilitychange',onAppVisibility);window.addEventListener('resize',sizeHistory)
+if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
+</script></html>

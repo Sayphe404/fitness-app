@@ -1,0 +1,18 @@
+{
+  "name": "Fitness",
+  "short_name": "Fitness",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10111b",
+  "theme_color": "#10111b",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "./",
+  "scope": "./",
+  "description": "A personal, local-first fitness and focus tracker."
+}
