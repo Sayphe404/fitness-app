@@ -1,0 +1,56 @@
+name: Fitness regression and release gate
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    name: Regression tests
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Berlin
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Run all regression tests
+        run: node tests/run.cjs
+      - name: Verify the two app entry points agree
+        run: cmp index.html Fitness.html
+      - name: Verify service worker syntax
+        run: node --check sw.js
+  pages-package:
+    name: Package tested static files
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: regression
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Publish only independent app assets
+        run: |
+          mkdir -p _site/demo
+          cp index.html Fitness.html fitness.webmanifest icon.png sw.js LICENSE NOTICE _site/
+          touch _site/.nojekyll
+          cp demo/index.html demo/Squatward-demo.json _site/demo/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  pages-deploy:
+    name: Deploy tested and approved release
+    needs: pages-package
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
