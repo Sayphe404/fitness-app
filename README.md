@@ -8,7 +8,7 @@ A free, source-available, independent fitness and habit tracker inspired by char
 
 ## Open the app
 
-**Web app:** [Open Fitness](https://sayphe404.github.io/fitness-app/) (available once GitHub Pages is deployed). You don't need an account to use Fitness.
+**Web app:** [Open Fitness](https://sayphe404.github.io/fitness-app/). You don't need an account to use Fitness.
 
 **Source code:** [Sayphe404/fitness-app](https://github.com/Sayphe404/fitness-app).
 
@@ -27,7 +27,7 @@ This is an installable web app (PWA), not a native APK or App Store download. On
 
 ## Try it with fictional data
 
-The app starts with an empty profile. To explore what a filled dashboard looks like, download the optional [Squatward demo backup](demo/Squatward-demo.json). For a direct download, open the [demo page](https://sayphe404.github.io/fitness-app/demo/) once the website is deployed.
+The app starts with an empty profile. To explore what a filled dashboard looks like, download the optional [Squatward demo backup](demo/Squatward-demo.json). For a direct download, open the [demo page](https://sayphe404.github.io/fitness-app/demo/).
 
 1. Save the JSON file to your device.
 2. Open Fitness and tap the avatar or profile name.
@@ -73,3 +73,5 @@ This is an unofficial independent fan project and is not affiliated with any gam
 ## License
 
 The code is available under the [PolyForm Noncommercial License 1.0.0](LICENSE). Personal use, modifications, and noncommercial redistribution are permitted under its terms. Commercial use is not authorized by this license. Retain the required [notice](NOTICE) and license terms. Copyright (c) 2026 Sayphe404.
+
+The default profile image depicts SpongeBob SquarePants. The character and image are third-party material, not covered by the software license; their rights remain with their respective owners.
