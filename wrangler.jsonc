@@ -1,0 +1,10 @@
+{
+  "name": "fitness-app",
+  "compatibility_date": "2026-12-17",
+  "build": {"command": "bash build-cloudflare.sh"},
+  "assets": {"directory": "./dist", "html_handling": "none"},
+  "observability": {"enabled": false},
+  "workers_dev": true,
+  "routes": [{"pattern": "lvlup-irl.app", "custom_domain": true}],
+  "previews": {}
+}
