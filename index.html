@@ -201,6 +201,48 @@ dialog.mobileSheet::backdrop{background:#0009}
 @keyframes statPulse{0%,100%{outline-color:transparent;box-shadow:none}32%{outline-color:var(--c);box-shadow:0 0 15px color-mix(in srgb,var(--c) 45%,transparent)}}
 @keyframes statRingPulse{0%,100%{transform:scale(1);filter:none}35%{transform:scale(1.13);filter:drop-shadow(0 0 9px var(--c))}65%{transform:scale(.99)}}
 @media(prefers-reduced-motion:reduce){.statPulse,.statPulse .ring{animation:none!important}.ring .progress{transition:none!important}}
+/* Avatar editor uses the same dark cards and primary color as Settings. */
+.avatarEditor{padding:18px 16px}
+.avatarCropFrame{position:relative;width:min(100%,264px);aspect-ratio:1;margin:0 auto 12px;border-radius:12px;overflow:hidden;background:#151727}
+.avatarCropFrame canvas,.avatarCropFrame img,.avatarCropFrame .avatarPlaceholder{width:100%;height:100%;display:block;object-fit:cover}
+.avatarCropFrame canvas{touch-action:none;cursor:grab}
+.avatarCropFrame canvas:active{cursor:grabbing}
+.avatarCropFrame .avatarPlaceholder{display:grid;place-items:center;background:#c2ccff;color:#151631;font-size:72px;font-weight:700}
+.avatarCropFrame::after{position:absolute;inset:0;content:'';pointer-events:none;background:radial-gradient(circle closest-side,transparent calc(100% - 1.5px),#f6f7ff99 calc(100% - 1px),#0b0c15a8 100%);border-radius:12px}
+.avatarEditor .cropHint{text-align:center;margin:0 0 11px;font-size:13px}
+.avatarZoom{display:flex;align-items:center;gap:12px;margin:6px 0 14px}
+.avatarZoom label{margin:0;flex:none}
+.avatarZoom input{appearance:none;-webkit-appearance:none;padding:0;min-width:0;margin:0;background:transparent;accent-color:var(--c);height:34px;border-radius:6px;cursor:pointer}
+.avatarZoom input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:#46485d}
+.avatarZoom input::-webkit-slider-thumb{-webkit-appearance:none;width:19px;height:19px;background:var(--c);border-radius:50%;margin-top:-7px;box-shadow:0 1px 5px #0007}
+.avatarZoom input::-moz-range-track{height:5px;border-radius:5px;background:#46485d}
+.avatarZoom input::-moz-range-thumb{width:19px;height:19px;border:none;background:var(--c);border-radius:50%}
+.avatarZoom button{width:auto;flex:none;margin:0;padding:9px 10px;font-size:13px;text-align:center}
+.avatarEditor .control{margin:6px 0}
+.avatarEditor .avatarActions{display:flex;gap:9px;margin-top:8px}
+.avatarActions button{flex:1;text-align:center}
+.avatarActions button:disabled{opacity:.5;cursor:default}
+.avatarRemove{background:transparent;color:#ffa6b5;text-align:center;font-size:15px;margin-top:5px}
+.avatarEditor .avatarLoadStatus{min-height:18px;text-align:center;font-size:13px;margin:3px 0}.avatarEditor .avatarLoadStatus:empty{display:none}
+/* A milestone is a single visit: three pulses, then a moving white head
+   and fading trail over a steady category-colored frame. */
+[data-glow-category="0"]{--glow-color:#f1bcf4}
+[data-glow-category="1"]{--glow-color:#66e8f5}
+[data-glow-category="2"]{--glow-color:#9183ff}
+[data-level-glow]:not(.dragPlaceholder):not(.dragGhost){position:relative;outline:1.5px solid color-mix(in srgb,#fff 72%,var(--glow-color));outline-offset:-1px;box-shadow:0 0 13px 2px color-mix(in srgb,var(--glow-color) 45%,transparent),inset 0 0 7px color-mix(in srgb,#fff 10%,transparent);animation:milestonePulse .62s ease-in-out 3}
+[data-level-glow].statPulse{animation:milestonePulse .62s ease-in-out 3}
+.milestoneTrack{position:absolute;inset:.25px;width:calc(100% - .5px);height:calc(100% - .5px);overflow:visible;pointer-events:none;z-index:2;opacity:0;animation:milestoneReveal .22s ease-out 1.86s forwards}
+.milestoneTrack rect{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;filter:blur(.65px);stroke-dasharray:var(--tail) calc(1000px - var(--tail));stroke-dashoffset:var(--tail);opacity:var(--alpha);animation:milestoneOrbit 5.4s linear 1.86s infinite}
+.milestoneTrack .milestoneHead{stroke-width:2.6;filter:blur(1.05px) drop-shadow(0 0 2.5px #fff9) drop-shadow(0 0 5px var(--glow-color))}
+.exerciseCard.isPaused .milestoneTrack{inset:-.75px;width:calc(100% + 1.5px);height:calc(100% + 1.5px)}
+[data-level-glow][data-glow-quiet="true"]:not(.dragPlaceholder):not(.dragGhost){animation:none}
+[data-glow-quiet="true"] .milestoneTrack{opacity:1;animation:none}
+[data-glow-quiet="true"] .milestoneTrack rect{animation-delay:0s}
+@keyframes milestoneReveal{to{opacity:1}}
+@keyframes milestoneOrbit{from{stroke-dashoffset:var(--tail)}to{stroke-dashoffset:calc(var(--tail) - 1000px)}}
+@keyframes milestonePulse{0%,100%{outline-color:color-mix(in srgb,#fff 72%,var(--glow-color));box-shadow:0 0 13px 2px color-mix(in srgb,var(--glow-color) 45%,transparent)}45%{outline-color:white;box-shadow:0 0 24px 4px color-mix(in srgb,var(--glow-color) 74%,white 18%),inset 0 0 13px #ffffff38}}
+.dragPlaceholder .milestoneTrack,.dragGhost .milestoneTrack{display:none}
+@media(prefers-reduced-motion:reduce){[data-level-glow],[data-level-glow].statPulse{animation:none!important}.milestoneTrack{display:none!important}}
 </style><main id="app"></main><aside role=status id=msg></aside><dialog class="mobileSheet" id="mobileSheet" aria-labelledby="sheetTitle"></dialog><script>
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),day=(d=new Date)=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-'),keys=o=>Object.keys(o).sort(),last=o=>o[keys(o).at(-1)],key='fitness-local-v1'
 const defaultAvatar='data:image/jpeg;base64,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';
@@ -417,6 +459,49 @@ function ring(c,l){
  const p=ringProgress(l),label=l>=4?100:Math.min(99,Math.round(p));
  return '<svg class=ring data-stat="'+c+'" viewBox="0 0 80 80" aria-label="'+label+'%"><g fill=none stroke=currentColor stroke-width="8"><circle cx=40 cy=40 r=35 opacity=".13"/><circle class=progress cx=40 cy=40 r=35 pathLength="100" stroke-dasharray="'+p+' 100" transform="rotate(-90 40 40)"/></g><path fill=currentColor fill-rule=evenodd transform="translate(27 27) scale(1.1)" d="'+icons[c]+'"/></svg>'
 }
+// Milestone state is deliberately ephemeral, never in the saved profile or backup.
+const wholeRank=n=>Number.isFinite(n)?Math.floor(stableLevel(n)):1;
+let visibleMilestone=null,pendingMilestone=null;
+function newMilestone(before,after){
+ const from=wholeRank(before),to=wholeRank(after);return to>from?{rank:to}:null;
+}
+function recordMilestones(c,h,oldCategory,oldIndividual,newIndividual){
+ return {category:newMilestone(oldCategory,level(c)),individual:newMilestone(oldIndividual,newIndividual)};
+}
+function resetMilestones(){visibleMilestone=null;pendingMilestone=null}
+function stripOldMilestones(d){delete d.categoryGlows;delete d.levelGlow;for(const h of [...(d.ex||[]),...(d.habits||[])])if(h&&typeof h==='object')delete h.levelGlow}
+stripOldMilestones(data);
+function queueMilestone(m,c,j,kind,home=false){
+ resetMilestones();
+ if(!m.category&&!m.individual)return;
+ const v={...m,c,j,kind,phase:'new'};
+ if(home){if(m.category)visibleMilestone={...v,individual:null};return}
+ pendingMilestone=v;
+}
+function advanceMilestones(p,j){
+ visibleMilestone=null;
+ const m=pendingMilestone;if(!m)return;
+ if(m.phase==='new'&&(p==='exercise'||p==='habit')){
+  m.phase='detail';return;
+ }
+ if((m.phase==='new'||m.phase==='detail')&&p==='cat'&&j===m.c){
+  visibleMilestone=m;m.phase='list';return;
+ }
+ if(m.phase==='list'&&p==='home'&&m.category){
+  visibleMilestone={...m,individual:null,quiet:true};pendingMilestone=null;return;
+ }
+ pendingMilestone=null;
+}
+function glowAttrs(g,rank,c,quiet=false){return g&&g.rank===wholeRank(rank)?' data-level-glow="true" data-glow-category="'+c+'"'+(quiet?' data-glow-quiet="true"':''):''}
+function categoryGlow(c){return visibleMilestone?.c===c&&['home','cat'].includes(page)?glowAttrs(visibleMilestone.category,level(c),c,visibleMilestone.quiet):''}
+function itemGlow(j,c,rank){return page==='cat'&&visibleMilestone?.c===c&&visibleMilestone.j===j?glowAttrs(visibleMilestone.individual,rank,c):''}
+function glowDeco(attrs){
+ return attrs?'<svg class="milestoneTrack" aria-hidden="true" focusable="false">'+[[100,.09],[77,.13],[56,.17],[37,.22],[19,.35],[9,.76]].map(([tail,alpha],j)=>'<rect x="0" y="0" width="100%" height="100%" rx="11.75" pathLength="1000" class="'+(j===5?'milestoneHead':'')+'" style="--tail:'+tail+'px;--alpha:'+alpha+'"/>').join('')+'</svg>':'';
+}
+function celebrateIndividual(m,j,name,kind){
+ if(m.individual&&!m.category){toast('↑ '+name+' · Level '+m.individual.rank+'/4');supportedHaptic()}
+}
+
 // A level-up is a real whole-category milestone, not a regular render or edit.
 function statChangePlan(before,after){
  if(!Number.isFinite(before)||!Number.isFinite(after)||Math.abs(before-after)<1e-10)return null;
@@ -519,8 +604,10 @@ function openHabit(j,p='habit'){habitIndex=j;go(p,2)}
 function openQuickFocusEntry(j=0){habitIndex=j;quickFocusEntry=true;go('focusEntry',2)}
 function focusEntryReturn(){return quickFocusEntry?'cat':'habit'}
 function go(p,j=0,d=day()){
+ if(page==='avatar'&&p!=='avatar')discardAvatar();
  if(page==='edit'&&data.ex[i]&&p!=='edit'&&editDirty&&!autoSaveExercise()&&!confirm('The latest changes could not be saved. Go back and keep the last valid settings?'))return;
  if(page==='habitEdit'&&p!=='habitEdit'&&editDirty&&!autoSaveHabit()&&!confirm('The latest changes could not be saved. Go back and keep the last valid settings?'))return;
+ advanceMilestones(p,j);
  if(p==='edit'||p==='habitEdit')editDirty=false;
  if(p==='home'&&(page!=='home'||d!==date))buckTempHidden=false;
  if(p==='profile'&&page!=='profile')visibilityOpen=false;if(p!=='entry')quickEntry=false;if(p!=='focusEntry')quickFocusEntry=false;page=p;i=j;date=d;if(p==='cat'||p==='home')habitIndex=0;if(p==='home'&&shown('focus')&&pendingHabits().length)advanceQuip();render();window.scrollTo(0,0);if(p==='home')check()}
@@ -596,16 +683,16 @@ function habitName(h=currentHabit()){return focusTask(h)||'Daily check-in'}
 function hasCustomHabit(h=currentHabit()){return !!focusTask(h)||h.days!==365||focusSchedule(h).length>0||!!h.focusOff||allHabits().length>1}
 function focusTaskMarkup(h=currentHabit()){return focusTask(h)?'<div class=focusTask><b>Habit:</b> '+esc(focusTask(h))+'</div>':''}
 function card(c){
-let l=level(c),content='<span class=row><span style="font-size:21px"><span class=title>'+names()[c]+'</span><br><span class="statLevel">Level '+Math.floor(l)+'/4</span></span>'+ring(c,l)+'</span>'
+let l=level(c),glow=categoryGlow(c),content='<span class=row><span style="font-size:21px"><span class=title>'+names()[c]+'</span><br><span class="statLevel">Level '+Math.floor(l)+'/4</span></span>'+ring(c,l)+'</span>'
 if(page==='home'&&c===2){
 const pending=pendingHabits(),active=activeHabits(),j=nextHomeHabit(),h=allHabits()[j],open=pending.length>0;
 let question=open?'<div class=prompt>'+(active.length>1?'<div class="habitCheckHeader"><small>DAILY CHECK-IN</small><span class="habitActions"><small>'+(active.length-pending.length)+'/'+active.length+' answered</small>'+(pending.length>1?'<button type="button" class="habitNext" id="habitNext" aria-label="Skip for now, next habit" title="Next habit" onclick="skipHabit()">Next '+glyph('chevron')+'</button>':'')+'</span></div>':'')+'<b>'+(focusTask(h)?'Did you stick to your habit today?':'Did you stay on track today?')+'</b>'+(focusTask(h)?habitDeck(h,pending.length):'')+'<div class=row>'+btn('Yes','focusDay(true,'+j+')','primary')+btn('No','focusDay(false,'+j+')','no')+'</div></div>':''
 
-return '<section id=daily class=daily style="--c:'+colors[c]+'">'+btn(content+'<span class="hint row">'+hint(c)+'</span>',"go('cat',2)",'openFocus')+question+(open?'<div class=quote id=focusQuip>'+esc(quip())+'</div>':'')+'</section>'}
-if(page==='home')return '<button class=card style="--c:'+colors[c]+'" onclick="go(\'cat\','+c+')">'+content+'<span class=hint>'+hint(c)+'</span></button>'
+return '<section id=daily class=daily style="--c:'+colors[c]+'"'+glow+'>'+btn(content+'<span class="hint row">'+hint(c)+'</span>',"go('cat',2)",'openFocus')+question+(open?'<div class=quote id=focusQuip>'+esc(quip())+'</div>':'')+glowDeco(glow)+'</section>'}
+if(page==='home')return '<button class=card style="--c:'+colors[c]+'"'+glow+' onclick="go(\'cat\','+c+')">'+content+'<span class=hint>'+hint(c)+'</span>'+glowDeco(glow)+'</button>'
 let j=data.ex.findIndex(e=>e.c===c&&!e.off),empty=c<2&&!data.ex.some(e=>e.c===c&&!e.off&&keys(e.log).length)
 if(empty)return btn(content,j<0?"newC=i;go('edit',-1)":"go('exercise',"+j+")",'card').replace('<button','<button aria-label="'+names()[c]+' · '+hint(c)+'"')
-return '<section>'+content+'<span class=hint>'+hint(c)+'</span></section>'}
+return '<section'+glow+'>'+content+'<span class=hint>'+hint(c)+'</span>'+glowDeco(glow)+'</section>'}
 function exerciseLevelMarkup(e){
  if(!keys(e.log).length)return e.off?'<span class="exerciseMeta"><span class="paused"><span class="pauseIcon" aria-hidden="true"></span>Paused</span></span>':'';
  return levelMeta(stableLevel(score(e)),e.off)
@@ -616,8 +703,8 @@ function levelMeta(l,paused=false){
 }
 function habitSummary(h=currentHabit()){const w=weeklyDisplayedStatus(day(),h),progress=h.focusOff?w.freq+'× per week':w.done+'/'+w.target+' this week';return progress+' · '+h.days+'-day goal'}
 function habitCard(h=currentHabit(),j=habitIndex,sortable=false){
- const name=habitName(h),grip=sortable?reorderGrip(name,j):'';
- return '<section class="exerciseCard'+(h.focusOff?' isPaused':'')+'" data-order-index="'+j+'">'+grip+'<button type="button" class="exerciseOpen" onclick="openHabit('+j+')"><b>'+esc(name)+'</b>'+levelMeta(habitLevel(h),!!h.focusOff)+'<small>'+habitSummary(h)+'</small></button><button type="button" class="quickLog" aria-label="Log habit: '+esc(name)+'" title="Log habit" onclick="openQuickFocusEntry('+j+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></section>'
+ const name=habitName(h),glow=itemGlow(j,2,habitLevel(h)),grip=sortable?reorderGrip(name,j):'';
+ return '<section class="exerciseCard'+(h.focusOff?' isPaused':'')+'" data-order-index="'+j+'" data-level-item="habit:'+j+'"'+glow+'>'+grip+'<button type="button" class="exerciseOpen" onclick="openHabit('+j+')"><b>'+esc(name)+'</b>'+levelMeta(habitLevel(h),!!h.focusOff)+'<small>'+habitSummary(h)+'</small></button><button type="button" class="quickLog" aria-label="Log habit: '+esc(name)+'" title="Log habit" onclick="openQuickFocusEntry('+j+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>'+glowDeco(glow)+'</section>'
 }
 function habitList(){const hs=allHabits();return sortableList(hs.map((h,j)=>habitCard(h,j,hs.length>1)).join(''))}
 function focusAnswerLabel(d){const h=currentHabit();return h.f[d]===true?'Yes':h.f[d]===false?'No':focusPausedOn(d,h)?'Paused':'No check-in'}
@@ -626,11 +713,12 @@ function reorderExercises(c,order){
  const slots=categorySlots(c);
  if(order.length!==slots.length||new Set(order).size!==slots.length||!order.every(j=>slots.includes(j)))return false;
  if(order.every((j,k)=>j===slots[k]))return true;
- if(c===2){const hs=allHabits();if(!replaceHabits(order.map(j=>hs[j])))return false;for(const k of Object.keys(historyRange))if(k.startsWith('habit:'))delete historyRange[k];habitIndex=0;homeHabitIndex=0;return true}
+ if(c===2){const hs=allHabits();if(!replaceHabits(order.map(j=>hs[j])))return false;if(visibleMilestone?.c===c&&visibleMilestone.individual)visibleMilestone.j=slots[order.indexOf(visibleMilestone.j)];for(const k of Object.keys(historyRange))if(k.startsWith('habit:'))delete historyRange[k];habitIndex=0;homeHabitIndex=0;return true}
  const previous=data.ex,next=previous.slice();
  slots.forEach((j,k)=>next[j]=previous[order[k]]);
  data.ex=next;
  if(!persist()){data.ex=previous;return false}
+ if(visibleMilestone?.c===c&&visibleMilestone.individual)visibleMilestone.j=slots[order.indexOf(visibleMilestone.j)];
  const ranges=order.map(j=>historyRange['exercise:'+j]);
  slots.forEach((j,k)=>{if(ranges[k]===undefined)delete historyRange['exercise:'+j];else historyRange['exercise:'+j]=ranges[k]});
  return true;
@@ -718,8 +806,8 @@ function reorderGrip(name,j){return '<button type="button" class="reorderGrip" i
 function exerciseCard(e,j,sortable=false){
  const dates=keys(e.log),lastDate=dates.at(-1),value=lastDate?esc(resultLabel(e.log[lastDate],e.unit,e.c)):'No entry yet';
  const info=lastDate?value+' · '+dateLabel(lastDate):value;
- const grip=sortable?reorderGrip(e.name,j):'';
- return '<section class="exerciseCard'+(e.off?' isPaused':'')+'" data-order-index="'+j+'">'+grip+'<button type="button" class="exerciseOpen" onclick="go(\'exercise\','+j+')"><b>'+esc(e.name)+'</b>'+exerciseLevelMarkup(e)+repSchemeMarkup(e)+'<small>'+info+'</small></button><button type="button" class="quickLog" aria-label="Log '+esc(e.name)+'" title="Log '+esc(e.name)+'" onclick="openQuickEntry('+j+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></section>'
+ const grip=sortable?reorderGrip(e.name,j):'',glow=itemGlow(j,e.c,score(e));
+ return '<section class="exerciseCard'+(e.off?' isPaused':'')+'" data-order-index="'+j+'" data-level-item="exercise:'+j+'"'+glow+'>'+grip+'<button type="button" class="exerciseOpen" onclick="go(\'exercise\','+j+')"><b>'+esc(e.name)+'</b>'+exerciseLevelMarkup(e)+repSchemeMarkup(e)+'<small>'+info+'</small></button><button type="button" class="quickLog" aria-label="Log '+esc(e.name)+'" title="Log '+esc(e.name)+'" onclick="openQuickEntry('+j+')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>'+glowDeco(glow)+'</section>'
 }
 function previousReference(e){
  const previous=keys(e.log).filter(k=>k<date).at(-1);
@@ -890,7 +978,111 @@ const entries=metric(id),key=keys(entries).at(-1)
 const stamp=key?new Date(key+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'No measurement'
 return '<span>'+label+'<br><b>'+(key?esc(entries[key])+' '+unit:'—')+'</b><small>'+stamp+'</small></span>'}
 function persist(){try{localStorage.setItem(key,JSON.stringify(data));return true}catch{alert('Could not save. Storage full.');return false}}
-function removePic(){if(confirm('Delete this photo?')){data.pic='';persist();render()}}
+let avatarDraft=null,avatarLoadToken=0;
+function avatarCrop(w,h,zoom=1,cx=w/2,cy=h/2){
+ const z=Math.max(1,Math.min(4,Number(zoom)||1)),side=Math.min(w,h)/z,hf=side/2;
+ return {z,side,cx:Math.max(hf,Math.min(w-hf,cx)),cy:Math.max(hf,Math.min(h-hf,cy))};
+}
+function discardAvatar(){
+ avatarLoadToken++;if(avatarDraft?.img?.close)avatarDraft.img.close();avatarDraft=null;
+}
+function openAvatar(origin='home'){
+ discardAvatar();avatarDraft={origin:origin==='profile'?'profile':'home',img:null,removed:false,dirty:false,busy:false,error:'',pointers:new Map(),crop:null,source:''};
+ go('avatar');
+ if(data.pic)loadAvatar(data.picSource||data.pic,false);
+}
+function cancelAvatar(){const origin=avatarDraft?.origin||'home';go(origin)}
+async function decodeAvatar(source){
+ if(typeof source!=='string'&&typeof createImageBitmap==='function'){
+  try{return await createImageBitmap(source,{imageOrientation:'from-image'})}catch{}
+ }
+ const owned=typeof source!=='string',url=owned?URL.createObjectURL(source):source;
+ try{return await new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url})}
+ finally{if(owned)URL.revokeObjectURL(url)}
+}
+async function loadAvatar(source,changed=true){
+ const d=avatarDraft;if(!d||page!=='avatar')return;const token=++avatarLoadToken;
+ d.busy=true;d.error='';render();
+ try{
+  const img=await decodeAvatar(source);
+  if(avatarDraft!==d||page!=='avatar'||token!==avatarLoadToken){img.close?.();return}
+  if(!img.width||!img.height){img.close?.();throw Error('Invalid image')}
+  d.img?.close?.();d.img=img;
+  d.source=!changed&&typeof source==='string'?source:'';
+  const stored=!changed&&data.picSource&&validAvatarCrop(data.picCrop)?data.picCrop:null;
+  d.crop=stored?avatarCrop(img.width,img.height,stored.z,stored.x*img.width,stored.y*img.height):avatarCrop(img.width,img.height);
+  d.removed=false;d.dirty=changed;d.pointers.clear();
+ }catch{if(avatarDraft===d&&token===avatarLoadToken)d.error='Could not open this image. Try another photo.'}
+ finally{if(avatarDraft===d&&token===avatarLoadToken){d.busy=false;render()}}
+}
+function drawAvatar(canvas=$('avatarCanvas')){
+ const d=avatarDraft;if(!d?.img||!d.crop||!canvas?.getContext)return;
+ const q=d.crop,ctx=canvas.getContext('2d');ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#151727';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.drawImage(d.img,q.cx-q.side/2,q.cy-q.side/2,q.side,q.side,0,0,canvas.width,canvas.height);
+}
+function adjustAvatar(z,cx,cy){
+ const d=avatarDraft;if(!d?.img||d.busy)return;const next=avatarCrop(d.img.width,d.img.height,z,cx,cy);
+ if(next.z!==d.crop.z||next.cx!==d.crop.cx||next.cy!==d.crop.cy)d.dirty=true;
+ d.crop=next;const el=$('avatarZoom');if(el)el.value=String(next.z);
+ drawAvatar();
+}
+function zoomAvatar(z){const q=avatarDraft?.crop;if(q)adjustAvatar(z,q.cx,q.cy)}
+function resetAvatarCrop(){const d=avatarDraft;if(d?.img)adjustAvatar(1,d.img.width/2,d.img.height/2)}
+function avatarPointerDown(ev){
+ const d=avatarDraft;if(!d?.img||d.busy||d.pointers.size>=2)return;
+ ev.preventDefault();ev.currentTarget.setPointerCapture?.(ev.pointerId);d.pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
+}
+function avatarPointerMove(ev){
+ const d=avatarDraft;if(!d?.pointers.has(ev.pointerId)||d.busy)return;
+ const before=[...d.pointers.values()],q=d.crop;d.pointers.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});const after=[...d.pointers.values()];
+ const rect=ev.currentTarget.getBoundingClientRect(),width=rect.width||1;
+ const avg=arr=>({x:arr.reduce((s,p)=>s+p.x,0)/arr.length,y:arr.reduce((s,p)=>s+p.y,0)/arr.length});
+ const a=avg(before),b=avg(after);let z=q.z;
+ if(before.length===2){const dist=p=>Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);z=Math.max(1,Math.min(4,q.z*dist(after)/Math.max(1,dist(before))))}
+ const side=Math.min(d.img.width,d.img.height)/z,px=(a.x-rect.left)/width-.5,py=(a.y-rect.top)/width-.5;
+ adjustAvatar(z,q.cx+px*(q.side-side)-(b.x-a.x)*side/width,q.cy+py*(q.side-side)-(b.y-a.y)*side/width);
+}
+function avatarPointerUp(ev){avatarDraft?.pointers.delete(ev.pointerId)}
+function avatarKey(ev){
+ const q=avatarDraft?.crop,dirs={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(!q||!dirs[ev.key])return;
+ ev.preventDefault();const [x,y]=dirs[ev.key];adjustAvatar(q.z,q.cx+x*q.side*.04,q.cy+y*q.side*.04);
+}
+function removePic(){
+ const d=avatarDraft;if(page!=='avatar'||!d)return;
+ avatarLoadToken++;d.img?.close?.();d.img=null;d.crop=null;d.source='';d.removed=true;d.dirty=true;d.busy=false;d.error='';d.pointers.clear();render();
+}
+function validAvatarCrop(q){return !!q&&typeof q==='object'&&[q.z,q.x,q.y].every(Number.isFinite)&&q.z>=1&&q.z<=4&&q.x>=0&&q.x<=1&&q.y>=0&&q.y<=1}
+function avatarSourceImage(img){
+ // Keep the entire uncropped photo, compressed locally for browser storage.
+ const cv=document.createElement('canvas'),scale=Math.min(1,1536/Math.max(img.width,img.height));
+ cv.width=Math.max(1,Math.round(img.width*scale));cv.height=Math.max(1,Math.round(img.height*scale));
+ const ctx=cv.getContext('2d');ctx.fillStyle='#151727';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+ return cv.toDataURL('image/jpeg',.85);
+}
+function saveAvatar(){
+ const d=avatarDraft;if(page!=='avatar'||!d||d.busy)return;
+ if(!d.dirty){cancelAvatar();return}
+ const fields=['pic','picSource','picCrop'],old=Object.fromEntries(fields.map(k=>[k,data[k]]));
+ const rollback=()=>{for(const k of fields){if(old[k]===undefined)delete data[k];else data[k]=old[k]}};
+ try{
+  if(d.removed){data.pic='';delete data.picSource;delete data.picCrop}
+  else if(d.img){
+   const source=d.source||avatarSourceImage(d.img),cv=document.createElement('canvas');cv.width=cv.height=180;drawAvatar(cv);
+   const pic=cv.toDataURL('image/jpeg',.9);
+   if(!source.startsWith('data:image/jpeg;base64,')||!pic.startsWith('data:image/jpeg;base64,'))throw Error('Image encoding failed');
+   data.pic=pic;data.picSource=source;data.picCrop={z:d.crop.z,x:d.crop.cx/d.img.width,y:d.crop.cy/d.img.height};
+  }else return;
+  if(!persist()){rollback();return}
+ }catch{rollback();alert('Could not save this photo.');return}
+ cancelAvatar();toast('Avatar saved');
+}
+function avatarMarkup(name){
+ const d=avatarDraft;if(!d)return '';
+ const pic=d.img?'<canvas id="avatarCanvas" width="528" height="528" tabindex="0" role="img" aria-label="Avatar crop preview. Arrow keys move the crop." onkeydown="avatarKey(event)" onpointerdown="avatarPointerDown(event)" onpointermove="avatarPointerMove(event)" onpointerup="avatarPointerUp(event)" onpointercancel="avatarPointerUp(event)" onlostpointercapture="avatarPointerUp(event)"></canvas>':(!d.removed&&data.pic?'<img alt="Current avatar" src="'+esc(data.pic)+'">':'<span class="avatarPlaceholder">'+esc(name.slice(0,1).toUpperCase())+'</span>');
+ const controls=d.img?'<small class="cropHint">Drag to position · Pinch or slide to zoom</small><div class="avatarZoom"><label for="avatarZoom">Zoom</label><input id="avatarZoom" type="range" min="1" max="4" step="0.01" value="'+d.crop.z+'" oninput="zoomAvatar(this.value)" aria-label="Zoom avatar"><button type="button" onclick="resetAvatarCrop()">Reset</button></div>':'';
+ return btn(d.origin==='profile'?'‹ Settings':'‹ Fitness','cancelAvatar()','back')+titleLine('Edit avatar')+'<section class="avatarEditor"><div class="avatarCropFrame">'+pic+'</div>'+controls+'<input hidden id="avatarFile" type="file" accept="image/*"><button type="button" class="control fileAction" onclick="$(\'avatarFile\').click()"><span>'+((d.img||(!d.removed&&data.pic))?'Change photo':'Choose photo')+'</span>'+glyph('upload')+'</button><small class="avatarLoadStatus" role="status">'+esc(d.busy?'Loading photo…':d.error)+'</small><div class="avatarActions">'+btn('Cancel','cancelAvatar()','secondary')+btn('Save','saveAvatar()','primary').replace('<button','<button'+(d.busy?' disabled':''))+'</div>'+((d.img||(!d.removed&&data.pic))?btn('Remove photo','removePic()','avatarRemove'):'')+'</section>';
+}
+
 function readExerciseDraft(old){
  const unit=val('unit'),category=old?.c??newC,name=val('exname');
  const a=[0,1,2,3].map(j=>measurementValue('a'+j,unit,category,old?.a[j])),direction=Math.sign(a[3]-a[0]);
@@ -944,12 +1136,10 @@ let el=ev.target,id=el.id
 if(page==='edit'&&data.ex[i]&&/^(exname|unit|off|repScheme|a[0-3](Min|Sec)?)$/.test(id)){autoSaveExercise();return}
 if(page==='habitEdit'&&/^(days|focusTask|focusFrequency|habitOff)$/.test(id)){autoSaveHabit();return}
 if(id==='mood'){data.status=+el.value;data.moodVersion=2;persist();return}
+if(page==='avatar'&&id==='avatarFile'&&el.files?.[0]){await loadAvatar(el.files[0]);return}
 if(page!=='profile')return
 if(el.dataset?.visibility||id==='showFocus'){visibilityOpen=true;setVisible(el.dataset?.visibility||'focus',el.checked);render();return}
-if(id==='pic'&&el.files[0]){
-try{let img=await createImageBitmap(el.files[0]),cv=document.createElement('canvas'),s=Math.min(img.width,img.height);cv.width=cv.height=180;cv.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,180,180);data.pic=cv.toDataURL('image/jpeg')}catch{return alert('Cannot read image')}
-}else return
-persist();if(page==='profile')render()}
+}
 function titleLine(title,aside=''){return '<div class="titleLine"><h2>'+title+'</h2>'+aside+'</div>'}
 function render(){
 $('app').className=page==='home'?'home':''
@@ -957,13 +1147,15 @@ let h='',e=data.ex[i],c=page==='cat'?i:['focusEntry','habit','habitEdit','habitN
 data.lang='en';document.documentElement.lang='en';$('app').style.setProperty('--c',colors[c])
 if(page==='home'){
  const fitness=[0,1,2].filter(j=>shown(['strength','cardio','focus'][j]));
- h='<div class="profile row"><div class=who>'+btn('<b>'+esc(name)+'</b> '+glyph('chevron'),"go('profile')",'profileName')+(shown('mood')?sel('mood','Mood',statusList(),moodSelection()):'')+'</div>'+(shown('photo')?btn(data.pic?'<img class=avatar alt="" src="'+esc(data.pic)+'">':'<span class=avatar>'+esc(name.slice(0,1).toUpperCase())+'</span>',"go('profile')",'photo').replace('<button','<button aria-label="Settings"'):'')+'</div>';
+ h='<div class="profile row"><div class=who>'+btn('<b>'+esc(name)+'</b> '+glyph('chevron'),"go('profile')",'profileName')+(shown('mood')?sel('mood','Mood',statusList(),moodSelection()):'')+'</div>'+(shown('photo')?btn(data.pic?'<img class=avatar alt="" src="'+esc(data.pic)+'">':'<span class=avatar>'+esc(name.slice(0,1).toUpperCase())+'</span>',"openAvatar('home')",'photo').replace('<button','<button aria-label="Edit avatar"'):'')+'</div>';
  if(fitness.length)h+='<h2>Fitness</h2>'+fitness.map(card).join('');
  if(shown('body')||shown('nutrition'))h+='<h2>'+bodyLabel+'</h2>'+btn((shown('body')?'<span class="row stats">'+measurement('w',weight,'kg')+measurement('fat',fat,'%')+'</span>':'')+overview(),"go('body')",'card'+(shown('body')?'':' nutritionOnly'));
  if(buckBaseURL()&&shown('buck')&&!buckTempHidden)h+=buckCard();
 
+}else if(page==='avatar'){
+ h=avatarMarkup(name)
 }else if(page==='profile'){
- h=back()+titleLine('Profile & settings','<small>Saves automatically.</small>')+field('name','Name',name)+fileField('pic','Avatar',data.pic?'Change photo':'Choose photo','image/*')+(data.pic?btn('Remove photo','removePic()','danger'):'')+visibilitySettings()+helpCenter()+'<section>Data stored on this device only.<small class="backupHint">Download a backup regularly to protect your progress if you clear your browser data or switch devices.</small>'+btn('<span>Download backup</span>'+glyph('download'),'backup()','control fileAction')+fileField('restore','Restore backup','Choose backup','.json','onchange="restore(this)"')+'</section>'
+ h=back()+titleLine('Profile & settings','<small>Saves automatically.</small>')+field('name','Name',name)+btn('<span>Edit avatar</span>'+glyph('chevron'),"openAvatar('profile')",'control')+visibilitySettings()+helpCenter()+'<section>Data stored on this device only.<small class="backupHint">Download a backup regularly to protect your progress if you clear your browser data or switch devices.</small>'+btn('<span>Download backup</span>'+glyph('download'),'backup()','control fileAction')+fileField('restore','Restore backup','Choose backup','.json','onchange="restore(this)"')+'</section>'
 }else if(page==='cat'&&i<2){
 h=back()+card(i)+exerciseList(i)+btn('+ Add exercise',"newC=i;go('edit',-1)",'primary')
 }else if(page==='edit'){
@@ -988,7 +1180,7 @@ h=(quickEntry?btn('‹ '+names()[c],"go('cat',"+c+")",'back')+titleLine(esc(e.na
  else if(shown('nutrition')){const r=historyRange.body||'30';h+=nutritionTrend()+'<h2>History</h2>'+rangeControls('body',r)+bodyRows(filteredDates(visibleBodyHistory(),r))}
 }else if(page==='bodyEntry'){
  h=btn('‹ '+bodyLabel,"go('body')",'back')+'<h2>'+(date in visibleBodyHistory()?'Edit entry':'New entry')+'</h2><section>'+picker('bodyEntry')+(shown('body')?num('w',weight+' (kg)',b.w,82.4)+num('fat',fat+' (%)',b.fat,18.5):'')+(shown('nutrition')?sel('food','How did you eat?',['—',...nutritionQuality.slice(1)],b.food)+sel('amount','How much did you eat?',['—',...nutritionAmount.slice(1)],b.amount):'')+ok()+'</section>'+(date in visibleBodyHistory()?btn('Delete entry','eraseBody()','danger end'):'')}
-$('app').innerHTML=h;let plot=$('plot');if(plot)plot.scrollLeft=plot.scrollWidth;sizeHistory()}
+$('app').innerHTML=h;if(page==='avatar')drawAvatar();let plot=$('plot');if(plot)plot.scrollLeft=plot.scrollWidth;sizeHistory()}
 let newC=0
 function validDate(){const el=$('date');return el.value===date&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&date<=day()&&(!el.dataset.min||date>=el.dataset.min)}
 // Rotate through the full set before repeating. The index is separate from fitness history.
@@ -1035,7 +1227,7 @@ function advanceQuip(){
 }
 function quip(){return quipIndex===null?advanceQuip():focusQuips[quipIndex]}
 function onAppVisibility(){
- if(document.hidden){if(dragState)finishExerciseDrag({pointerId:dragState.id},false);return;}
+ if(document.hidden){resetMilestones();for(const el of document.querySelectorAll?.('[data-level-glow]')||[]){el.removeAttribute('data-level-glow');el.removeAttribute('data-glow-category');el.removeAttribute('data-glow-quiet');el.querySelector?.('.milestoneTrack')?.remove()}if(dragState)finishExerciseDrag({pointerId:dragState.id},false);return;}
  if(page==='home'&&buckTempHidden&&shown('buck')){buckTempHidden=false;render()}
  if(page==='home'&&shown('focus')&&date===day()&&pendingHabits().length){
   const quote=$('focusQuip');
@@ -1063,14 +1255,15 @@ function focusDay(x,j=nextHomeHabit()){
  if(data.hideFocus)return;
  if(page==='home'){
   const h=allHabits()[j];date=day();if(!h||h.focusOff||h.f[date]!=null)return;
-  const old=level(2);h.f[date]=x;if(!persist()){delete h.f[date];return}
+  const old=level(2),oldIndividual=habitLevel(h);h.f[date]=x;const m=recordMilestones(2,h,old,oldIndividual,habitLevel(h));if(!persist()){delete h.f[date];return}
+  queueMilestone(m,2,j,'habit',true);
   homeHabitIndex=pendingHabits().find(k=>k>j)??pendingHabits()[0]??0;
   changeHabitCard();
-  animateSavedStat(2,old);return
+  animateSavedStat(2,old);celebrateIndividual(m,j,habitName(h),'habit');return
  }
  if(page!=='focusEntry'||!validDate())return
- const h=currentHabit(),old=h.f[date],oldLevel=level(2);h.f[date]=x;if(!persist()){if(old===undefined)delete h.f[date];else h.f[date]=old;return}
- go(focusEntryReturn(),2);animateSavedStat(2,oldLevel)
+ const h=currentHabit(),habitJ=habitIndex,old=h.f[date],oldLevel=level(2),oldIndividual=habitLevel(h);h.f[date]=x;const m=recordMilestones(2,h,oldLevel,oldIndividual,habitLevel(h));if(!persist()){if(old===undefined)delete h.f[date];else h.f[date]=old;return}
+ queueMilestone(m,2,habitJ,'habit');go(focusEntryReturn(),2);animateSavedStat(2,oldLevel);celebrateIndividual(m,habitJ,habitName(h),'habit')
 }
 async function submitForm(){
 let err=()=>alert('Check your entries and date.'),e=data.ex[i]
@@ -1082,7 +1275,14 @@ if(page==='edit'){
  if(!persist()){data.ex.pop();i=-1;return}
  go('exercise',i);toast('Saved')
 }
-else if(page==='entry'){const value=measurementValue('value',e.unit,e.c,e.log[date]);if(!validDate()||!Number.isFinite(value)||value<0)return err();let old=level(e.c);e.log[date]=value;e.updated=Date.now();if(quickEntry)save('cat',e.c,e.c,old);else save('exercise',i,e.c,old)}
+else if(page==='entry'){
+ const value=measurementValue('value',e.unit,e.c,e.log[date]);if(!validDate()||!Number.isFinite(value)||value<0)return err();
+ const j=i,c=e.c,old=level(c),oldIndividual=keys(e.log).length?score(e):1,previous=e.log[date],updated=e.updated;
+ e.log[date]=value;e.updated=Date.now();
+ const m=recordMilestones(c,e,old,oldIndividual,score(e));
+ if(!persist()){if(previous===undefined)delete e.log[date];else e.log[date]=previous;if(updated===undefined)delete e.updated;else e.updated=updated;return}
+ queueMilestone(m,c,j,'exercise');go(quickEntry?'cat':'exercise',quickEntry?c:j);animateSavedStat(c,old);celebrateIndividual(m,j,e.name,'exercise')
+}
 else if(page==='habitNew'){
  const draft=readHabitDraft();if(!draft||!draft.task)return alert('Enter a habit name and a valid goal duration.');
  if(focusTask(data)||allHabits().length>1){
@@ -1118,17 +1318,18 @@ function validBackup(x){
  const exercise=e=>object(e)&&[0,1].includes(e.c)&&typeof e.name==='string'&&e.name.trim()!==''&&typeof e.unit==='string'&&e.unit.trim()!==''&&Array.isArray(e.a)&&e.a.length===4&&e.a.every((v,j)=>measurement(v)&&(!j||(v-e.a[j-1])*Math.sign(e.a[3]-e.a[0])>0))&&mapOf(e.log,measurement)&&optional(e.repScheme,v=>typeof v==='string'&&v.length<=160);
  const habit=h=>object(h)&&Number.isInteger(h.days)&&h.days>=1&&h.days<=36500&&isDate(h.start)&&h.start>='2000-01-01'&&mapOf(h.f,v=>typeof v==='boolean')&&optional(h.focusTask,v=>typeof v==='string'&&v.length<=120)&&optional(h.focusOff,v=>typeof v==='boolean')&&optional(h.focusNewStart,v=>typeof v==='boolean')&&(!h.focusNewStart||keys(h.f).every(d=>d>=h.start))&&optional(h.focusFrequencyHistory,q=>mapOf(q,validFrequency))&&optional(h.focusPauses,p=>Array.isArray(p)&&p.every(q=>object(q)&&isDate(q.from)&&optional(q.to,d=>isDate(d)&&d>=q.from)));
  const body=b=>object(b)&&optional(b.w,v=>measurement(v)&&v>0)&&optional(b.fat,v=>measurement(v)&&v<=100)&&optional(b.food,category)&&optional(b.amount,category);
- return object(x)&&optional(x.hideBuckDev,v=>typeof v==='boolean')&&optional(x.name,v=>typeof v==='string')&&(!x.pic||typeof x.pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.pic))&&Number.isInteger(x.days)&&x.days>=1&&x.days<=36500&&isDate(x.start)&&x.start>='2000-01-01'&&Array.isArray(x.ex)&&x.ex.every(exercise)&&mapOf(x.f,v=>typeof v==='boolean')&&mapOf(x.body,body)&&habit(x)&&optional(x.habits,hs=>Array.isArray(hs)&&hs.every(h=>habit(h)&&!!h.focusTask?.trim()));
+ return object(x)&&optional(x.hideBuckDev,v=>typeof v==='boolean')&&optional(x.name,v=>typeof v==='string')&&(!x.pic||typeof x.pic==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(x.pic))&&optional(x.picSource,v=>typeof v==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(v)&&!!x.pic)&&optional(x.picCrop,v=>validAvatarCrop(v)&&!!x.picSource)&&Number.isInteger(x.days)&&x.days>=1&&x.days<=36500&&isDate(x.start)&&x.start>='2000-01-01'&&Array.isArray(x.ex)&&x.ex.every(exercise)&&mapOf(x.f,v=>typeof v==='boolean')&&mapOf(x.body,body)&&habit(x)&&optional(x.habits,hs=>Array.isArray(hs)&&hs.every(h=>habit(h)&&!!h.focusTask?.trim()));
 }
 async function restore(el){
  let x;
  try{if(!el.files?.[0])return;x=JSON.parse(await el.files[0].text());if(!validBackup(x))throw Error()}catch{alert('Invalid backup. Your existing data has not changed.');return}
  if(!confirm('Replace local data?'))return;
+ stripOldMilestones(x);
  try{localStorage.setItem(key+'-previous',JSON.stringify(data));localStorage.setItem(key,JSON.stringify(x))}catch{alert('Could not restore. Your existing data has not changed.');return}
- data=x;habitIndex=0;homeHabitIndex=0;for(const k of Object.keys(historyRange))delete historyRange[k];go('home');toast('Backup restored');
+ data=x;resetMilestones();habitIndex=0;homeHabitIndex=0;for(const k of Object.keys(historyRange))delete historyRange[k];go('home');toast('Backup restored');
 }
 let reminded=''
-function check(){if(page!=='home'||document.hidden)return;if(date!==day())return go('home')}
+function check(){if(document.hidden)return;if(page!=='home')return;if(date!==day())return go('home')}
 render();check();setInterval(check,5000);document.addEventListener('visibilitychange',onAppVisibility);window.addEventListener('resize',sizeHistory)
 if(location.protocol==='https:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{})
 </script></html>
