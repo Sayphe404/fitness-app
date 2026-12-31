@@ -32,10 +32,11 @@ jobs:
       - uses: actions/checkout@v6
       - name: Publish only independent app assets
         run: |
-          mkdir -p _site/demo
+          mkdir -p _site/demo _site/landing
           cp index.html Fitness.html fitness.webmanifest icon.png sw.js LICENSE NOTICE _site/
           touch _site/.nojekyll
           cp demo/index.html demo/Squatward-demo.json _site/demo/
+          cp landing.html _site/landing/index.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
