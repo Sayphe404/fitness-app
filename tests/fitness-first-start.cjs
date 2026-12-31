@@ -12,7 +12,7 @@ const visit=(p,i=0)=>{e('go('+JSON.stringify(p)+','+i+')');get('date').value=e('
  visit('home');eq(persisted.size,1); // quote cycling stores a separate local key
  eq(e('data.name'),'Future Me');ok(e("data.pic.startsWith('data:image/jpeg;base64,')"));ok(get('app').innerHTML.includes('class=avatar'));ok(get('app').innerHTML.includes('Future Me'));ok(e('validBackup(data)'));eq(e('data.ex.length'),0);eq(e('keys(data.f).length'),0);eq(e('keys(data.body).length'),0);
  eq(e('level(0)'),1);eq(e('level(1)'),1);eq(e('level(2)'),1);eq(e('focusFrequency()'),7);ok(get('app').innerHTML.includes('Set your first goal'));
- visit('profile');e('removePic()');eq(e('data.pic'),'');visit('home');ok(get('app').innerHTML.includes('class=avatar>F'));visit('profile');fill({name:'Regression Player'});get('app').oninput({target:{id:'name'}});eq(e('data.name'),'Regression Player');
+ visit('profile');e("openAvatar('profile')");e('removePic()');e('saveAvatar()');eq(e('data.pic'),'');visit('home');ok(get('app').innerHTML.includes('class=avatar>F'));visit('profile');fill({name:'Regression Player'});get('app').oninput({target:{id:'name'}});eq(e('data.name'),'Regression Player');
  visit('home');await get('app').onchange({target:{id:'mood',value:'1'}});eq(e('data.status'),1);
  e('newC=0');visit('edit',-1);fill({exname:'Bench Press',repScheme:'3 × 10',unit:'kg',a0:40,a1:60,a2:80,a3:100});await e('submitForm()');eq(e('data.ex.length'),1);eq(e('page'),'exercise');
  visit('entry',0);fill({value:66.6});await e('submitForm()');near(e('level(0)'),2.33);near(e('ringProgress(level(0))'),33);eq(e('gainTrend(0)'),null);
