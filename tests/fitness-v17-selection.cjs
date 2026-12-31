@@ -20,7 +20,7 @@ const countEx=()=>e('data.ex.length');
 function reset(){e("data={start:day(),days:365,f:{},body:{},ex:[],lang:'en',status:0};go('home')");notes=[];confirmAnswer=true;failWrite=false;}
 
 async function main(){
-reset();const expected=['—','On Fire','Couch Potato','Locked In','Running on Coffee','Gym Goblin','Leg Day Survivor','Main Character Energy','NPC Mode','Battery at 1%','Powered by Snacks','Touching Grass'];
+reset();const expected=['—','On Fire','Couch Potato','Locked In','Running on Coffee','Gym Goblin','Leg Day Survivor','Main Character Energy','NPC Mode','Battery at 1%','Powered by Snacks','Touching Grass','Motivated','Pumped','Showing Up Anyway','Back on Track'];
 eq(e('JSON.stringify(statusList())'),JSON.stringify(expected));ok(fs.readFileSync('index.html','utf8').includes('.profile #moodLabel{position:absolute;width:1px;height:1px'));ok(get('app').innerHTML.includes('aria-labelledby="moodLabel moodValue"'));ok(get('app').innerHTML.includes('<label id="moodLabel">Mood</label>'));eq(e('focusQuips.length'),19);ok(e('focusQuips.includes("Doomscrolling is not a concentration exercise.")'));ok(e('focusQuips.includes("Be honest. The pixels are judging you.")'));
 for(let n=0;n<10;n++){e('data.status='+n+';delete data.moodVersion');eq(e('moodSelection()'),({5:1,6:2,7:3,8:4})[n]||0)}
 for(let n=0;n<expected.length;n++){
@@ -28,7 +28,7 @@ for(let n=0;n<expected.length;n++){
  eq(e('moodSelection()'),n);eq(e('data.moodVersion'),2);
  visit('home');ok(get('app').innerHTML.includes(expected[n]));
 }
-const snapshot=e('JSON.stringify(data)');ctx=makeCtx();vm.runInContext(src,ctx);eq(e('JSON.stringify(data)'),snapshot);eq(e('moodSelection()'),11);
+const snapshot=e('JSON.stringify(data)');ctx=makeCtx();vm.runInContext(src,ctx);eq(e('JSON.stringify(data)'),snapshot);eq(e('moodSelection()'),expected.length-1);
 for(let n=0;n<19;n++){persisted.delete('fitness-focus-quip-v2');persisted.set('fitness-focus-quip-v1',String(e('previousQuipIndexes['+n+']')));e('quipIndex=null');eq(e('advanceQuip()'),e('focusQuips['+((n+1)%19)+']'))}
 console.log('PASS '+count+' curated moods and quote migration assertions');
 }

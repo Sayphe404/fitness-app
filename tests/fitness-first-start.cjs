@@ -10,9 +10,9 @@ const visit=(p,i=0)=>{e('go('+JSON.stringify(p)+','+i+')');get('date').value=e('
 (async()=>{
  // A completely empty storage, then one uninterrupted first-user journey.
  visit('home');eq(persisted.size,1); // quote cycling stores a separate local key
- eq(e('data.ex.length'),0);eq(e('keys(data.f).length'),0);eq(e('keys(data.body).length'),0);
+ eq(e('data.name'),'Future Me');ok(e("data.pic.startsWith('data:image/jpeg;base64,')"));ok(get('app').innerHTML.includes('class=avatar'));ok(get('app').innerHTML.includes('Future Me'));ok(e('validBackup(data)'));eq(e('data.ex.length'),0);eq(e('keys(data.f).length'),0);eq(e('keys(data.body).length'),0);
  eq(e('level(0)'),1);eq(e('level(1)'),1);eq(e('level(2)'),1);eq(e('focusFrequency()'),7);ok(get('app').innerHTML.includes('Set your first goal'));
- visit('profile');fill({name:'Regression Player'});get('app').oninput({target:{id:'name'}});eq(e('data.name'),'Regression Player');
+ visit('profile');e('removePic()');eq(e('data.pic'),'');visit('home');ok(get('app').innerHTML.includes('class=avatar>F'));visit('profile');fill({name:'Regression Player'});get('app').oninput({target:{id:'name'}});eq(e('data.name'),'Regression Player');
  visit('home');await get('app').onchange({target:{id:'mood',value:'1'}});eq(e('data.status'),1);
  e('newC=0');visit('edit',-1);fill({exname:'Bench Press',repScheme:'3 × 10',unit:'kg',a0:40,a1:60,a2:80,a3:100});await e('submitForm()');eq(e('data.ex.length'),1);eq(e('page'),'exercise');
  visit('entry',0);fill({value:66.6});await e('submitForm()');near(e('level(0)'),2.33);near(e('ringProgress(level(0))'),33);eq(e('gainTrend(0)'),null);
@@ -27,5 +27,9 @@ const visit=(p,i=0)=>{e('go('+JSON.stringify(p)+','+i+')');get('date').value=e('
  const before=e('JSON.stringify(data)');ctx=make();eq(e('JSON.stringify(data)'),before);visit('home');ok(get('app').innerHTML.includes('Regression Player'));ok(get('app').innerHTML.includes('33%'));ok(get('app').innerHTML.includes('25%'));ok(get('app').innerHTML.includes('1/'));ok(get('app').innerHTML.includes('82.4 kg'));e('backup()');const saved=await blob.text();eq(saved,before);
  // Simulate new browser/host and restore the whole first-use profile with no previous records.
  persisted=new Map();ctx=make();eq(e('data.ex.length'),0);await e('restore')({files:[{text:async()=>saved}]});eq(e('JSON.stringify(data)'),before);eq(e('data.name'),'Regression Player');eq(e('data.ex.length'),2);eq(e('focusFrequency()'),3);eq(e('data.body[day()].food'),1);ok(notes.length===0);
+ // A saved v1.0.0 profile is never replaced with the new stock profile.
+ const previous=JSON.parse(saved);previous.name='My custom profile';previous.pic='data:image/jpeg;base64,abc=';
+ persisted.set('fitness-local-v1',JSON.stringify(previous));ctx=make();eq(e('data.name'),'My custom profile');eq(e('data.pic'),'data:image/jpeg;base64,abc=');eq(e('JSON.stringify(data)'),JSON.stringify(previous));
+ delete previous.pic;persisted.set('fitness-local-v1',JSON.stringify(previous));ctx=make();eq(e('data.pic'),undefined);eq(e('data.name'),'My custom profile');
  console.log('PASS '+count+' continuous first-start, all sections, autosave, reload, export and fresh-origin restore assertions');
 })().catch(err=>{console.error(err);process.exit(1)});

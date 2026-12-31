@@ -4,13 +4,13 @@ const manifest=JSON.parse(fs.readFileSync('fitness.webmanifest','utf8'));
 const src=fs.readFileSync('sw.js','utf8');
 (async()=>{
 for(const scope of ['https://example.test/','https://example.test/fitness/']){
- const events={},store=new Map(),base=new URL(scope),prefix='fitness-shell:'+base.pathname+':',old=prefix+'old',unrelated='fitness-shell:/other/:v1';
+ const events={},store=new Map(),base=new URL(scope),prefix='fitness-shell:'+base.pathname+':',old=prefix+'v1-release',unrelated='fitness-shell:/other/:v1';
  store.set(old,new Map());store.set(unrelated,new Map());let online=true,redirect=false,claimed=false,skipped=false,requests=[];
  const ctx=vm.createContext({URL,Response,caches:{open:async k=>{if(!store.has(k))store.set(k,new Map());const m=store.get(k);return {addAll:async urls=>{for(const u of urls)m.set(u,{ok:true,redirected:false,body:'cached '+u})},match:async req=>m.get(typeof req==='string'?req:req.url)}},keys:async()=>Array.from(store.keys()),delete:async k=>store.delete(k)},self:{registration:{scope},addEventListener:(k,fn)=>events[k]=fn,skipWaiting:async()=>{skipped=true},clients:{claim:async()=>{claimed=true}}},fetch:async req=>{const u=typeof req==='string'?req:req.url;requests.push(u);if(!online)throw Error('offline');return{ok:true,redirected:redirect,body:'network '+u}}});
  vm.runInContext(src,ctx);
  const lifetime=async n=>{let p;events[n]({waitUntil:x=>p=x});await p};
  const fetchEvent=async (url,mode='navigate',method='GET')=>{let p;events.fetch({request:{url,method,mode},respondWith:x=>p=x});return p===undefined?undefined:await p};
- await lifetime('install');ok(skipped);eq(store.get(prefix+'v1-release').size,4);
+ await lifetime('install');ok(skipped);eq(store.get(prefix+'v1.0.1-release').size,4);
  await lifetime('activate');ok(claimed);ok(!store.has(old));ok(store.has(unrelated));
  eq(new URL(manifest.start_url,scope+'fitness.webmanifest').href,scope);
  eq(new URL(manifest.scope,scope+'fitness.webmanifest').href,scope);

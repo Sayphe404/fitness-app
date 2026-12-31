@@ -26,7 +26,7 @@ function run(html,memory){const nodes=new Map();const get=id=>{if(!nodes.has(id)
  a=run((await request(root)).body.toString(),stored);eq(a.e('JSON.stringify(data)'),snapshot);
  online=true;a=run((await request(root)).body.toString(),stored);eq(a.e('JSON.stringify(data)'),snapshot);
  // An unrelated origin/device starts empty. Explicit local backup copies the profile.
- let b=run(page.body.toString(),isolated);eq(b.e('data.ex.length'),0);eq(b.e('data.name'),undefined);a.e('backup()');const backup=await blob.text();eq(backup,snapshot);await b.e('restore')({files:[{text:async()=>backup}]});eq(b.e('JSON.stringify(data)'),snapshot);eq(a.e('JSON.stringify(data)'),snapshot);
+ let b=run(page.body.toString(),isolated);eq(b.e('data.ex.length'),0);eq(b.e('data.name'),'Future Me');a.e('backup()');const backup=await blob.text();eq(backup,snapshot);await b.e('restore')({files:[{text:async()=>backup}]});eq(b.e('JSON.stringify(data)'),snapshot);eq(a.e('JSON.stringify(data)'),snapshot);
  // App records are not in any network URLs, cache entries, static bytes or outgoing APIs.
  eq(attempted.length,0);ok(network.every(u=>u===root||files.some(f=>u===root+f)));for(const v of cache.values())ok(!v.body.toString().includes('PRIVATE_TEST_'));
  eq(cache.size,4);eq(alerts.length,0);

@@ -2,7 +2,7 @@
 // Never cache personal data: records live solely in browser localStorage.
 const BASE=new URL('./',self.registration.scope);
 const PREFIX='fitness-shell:'+BASE.pathname+':';
-const CACHE=PREFIX+'v1-release';
+const CACHE=PREFIX+'v1.0.1-release';
 const assets=['index.html','Fitness.html','fitness.webmanifest','icon.png'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
