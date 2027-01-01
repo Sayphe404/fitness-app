@@ -25,6 +25,8 @@ h1 span{display:block;color:var(--purple)}
 .lead{font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:510px;margin-top:24px}
 .cta{display:flex;justify-content:center;align-items:center;background:var(--purple);color:#141126;text-decoration:none;border:1px solid rgba(255,255,255,.14);min-height:57px;border-radius:13px;font-weight:750;font-size:1.13rem;max-width:310px;margin-top:28px;transition:background .15s,transform .15s}
 .cta:hover{background:#baaaff;transform:translateY(-1px)}
+.install-link{display:flex;align-items:center;justify-content:center;width:100%;max-width:310px;color:var(--muted);font-size:14px;font-weight:600;min-height:44px;text-decoration:underline;text-decoration-color:#807d98;text-underline-offset:4px}
+.install-link:hover{color:var(--text);text-decoration-color:currentColor}
 .values{display:flex;flex-wrap:wrap;gap:8px 14px;color:#ceccdc;font-size:14px;margin-top:14px}
 .values span{display:flex;align-items:center;gap:7px}
 .values span:before{content:"";width:6px;height:6px;border-radius:50%;background:#83dfbd}
@@ -57,6 +59,7 @@ h2{font-size:1.56rem;line-height:1.2;letter-spacing:-.035em;font-weight:770}
  h1{font-size:clamp(2.85rem,12.5vw,4.4rem)}
  .lead{margin-top:16px;font-size:17px;line-height:1.55}
  .cta{max-width:none;margin-top:22px;min-height:55px}
+ .install-link{max-width:none}
  .values{gap:6px 11px;font-size:13px}
  .phone{width:min(66%,260px);border-radius:24px;border-width:4px}
  .phone img{border-radius:16px}
@@ -77,6 +80,7 @@ h2{font-size:1.56rem;line-height:1.2;letter-spacing:-.035em;font-weight:770}
   <h1 id="main-heading">LEVEL UP <span>IN REAL LIFE.</span></h1>
   <p class="lead">Track your strength, cardio, nutrition and habits. Set your own level targets and see yourself progress.</p>
   <a class="cta" href="../">Open App</a>
+  <a class="install-link" href="#install-guide">How to install on your phone ↓</a>
   <div class="values"><span>Free to use</span><span>No account needed</span><span>Local data</span></div>
  </div>
  <figure class="preview">
@@ -84,7 +88,7 @@ h2{font-size:1.56rem;line-height:1.2;letter-spacing:-.035em;font-weight:770}
   <figcaption>Example profile with demo data</figcaption>
  </figure>
 </section>
-<section class="install" aria-labelledby="install-heading">
+<section class="install" id="install-guide" aria-labelledby="install-heading">
  <h2 id="install-heading">Install on your phone</h2>
  <p>Open the app first. No app store required.</p>
  <div class="install-steps">
