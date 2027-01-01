@@ -36,7 +36,7 @@ const landingPath=path.join(root,'dist/index.html');
 const landing=fs.readFileSync(landingPath,'utf8')
 .replace(/src="data:image\/jpeg;base64,[^"]+"/,'src="./squatward-dashboard.jpg"')
 .replace('width="455" height="868"','width="455" height="1011"')
-.replace('<figcaption>Example profile with demo data</figcaption>','<figcaption><a href="./squatward/">Explore Squatward’s demo · 3 years of data ›</a></figcaption>');
+.replace('<figcaption>Example profile with demo data</figcaption>','<figcaption style="max-width:310px;width:100%;margin-top:16px;text-align:center"><p style="color:var(--muted);font-size:14px;line-height:1.45;margin:0 6px 10px">See what three years of progress look like in a fully loaded profile.</p><a href="./squatward/" style="display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--cyan);border-radius:11px;background:rgba(98,217,237,.08);color:var(--cyan);font-size:15px;font-weight:700;text-decoration:none">Explore Squatward’s demo →</a></figcaption>');
 if(!landing.includes('src="./squatward-dashboard.jpg"')||!landing.includes('href="./squatward/"'))throw Error('Landing demo link not added');
 fs.writeFileSync(landingPath,landing);
 fs.copyFileSync(path.join(root,'squatward-dashboard.jpg'),path.join(root,'dist/squatward-dashboard.jpg'));
